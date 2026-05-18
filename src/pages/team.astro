@@ -1,0 +1,45 @@
+---
+/**
+ * Team — voice register per BRAND.md: "Brief, professional. Real people,
+ * real bios, no corporate fluff."
+ */
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Team" description="The people building your home.">
+  <section class="bg-cream pt-32 md:pt-40 pb-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        The people
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl mt-6">Team</h1>
+      {team.length === 0 ? (
+        <p class="mt-10 text-muted max-w-2xl">
+          [TODO: copy] Team bios render here once entries land in
+          src/content/team/. Schema is in src/content.config.ts.
+        </p>
+      ) : (
+        <ul class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+          {team.map((member) => (
+            <li>
+              <p
+                class="font-sans text-xs uppercase text-muted"
+                style="letter-spacing: var(--tracking-eyebrow)"
+              >
+                {member.data.role}
+              </p>
+              <h2 class="font-display text-2xl mt-3">{member.data.name}</h2>
+              <p class="mt-4 text-muted">{member.data.bio}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Layout>

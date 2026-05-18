@@ -1,0 +1,131 @@
+/* Skyeline Homes — global styles.
+ *
+ * Source of truth for the visual tokens defined in /BRAND.md.
+ * Two parallel surfaces:
+ *   1. @theme — generates Tailwind utilities (bg-cream, text-on-dark, font-display, …).
+ *   2. :root  — exposes BRAND.md's canonical variable names (--bg-cream, --accent-gold, …)
+ *               for anywhere a Tailwind utility can't reach (inline style props, raw CSS).
+ *
+ * Components: prefer the Tailwind utilities. Resort to var(--…) only when you must.
+ * Never hardcode hex values in components.
+ */
+
+/* Self-hosted typography — never the Google Fonts CDN (per BRAND.md). */
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/500.css";
+@import "@fontsource/bodoni-moda/600.css";
+@import "@fontsource/bodoni-moda/700.css";
+@import "@fontsource/bodoni-moda/400-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — Tailwind utility names. */
+  --color-cream: #F5F1EA;
+  --color-taupe: #C4B79C;
+  --color-slate: #697680;
+  --color-charcoal: #1A1A1A;
+  --color-surface: #FFFFFF;
+  --color-foreground: #1A1A1A;
+  --color-on-dark: #F5F1EA;
+  --color-muted: #6B6B6B;
+  --color-gold: #B8985A;
+  --color-line: #E5DFD3;
+  --color-destructive: #B23A3A;
+
+  /* Typography — Bodoni Moda display + Inter sans. No mono. */
+  --font-display: "Bodoni Moda", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Tracking presets — the spaced-caps eyebrow treatment from BRAND.md. */
+  --tracking-eyebrow: 0.15em;
+
+  /* Default ease — ease-out only, per BRAND.md motion principles. */
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* BRAND.md canonical token names — kept in sync with the @theme block above.
+ * If you change a value here, change it in @theme as well, and vice versa.
+ */
+:root {
+  --bg-cream: #F5F1EA;
+  --bg-taupe: #C4B79C;
+  --bg-slate: #697680;
+  --bg-charcoal: #1A1A1A;
+  --surface: #FFFFFF;
+  --text: #1A1A1A;
+  --text-on-dark: #F5F1EA;
+  --text-muted: #6B6B6B;
+  --accent-gold: #B8985A;
+  --border: #E5DFD3;
+  --destructive: #B23A3A;
+}
+
+/* The site stays in light mode by default. Dark-section styling is achieved
+ * via the bg-charcoal / bg-slate utilities applied per-section — not a global
+ * .dark theme toggle. These equivalents exist so a future dark-mode variant
+ * (if introduced) has a coherent starting point.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Light mode stays default; no automatic dark inversion. */
+  }
+}
+
+@layer base {
+  html {
+    /* Smooth section-to-section anchors without overriding reduced-motion. */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03"; /* Inter stylistic alternates */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  /* Defensive — Bodoni Moda's high contrast can look brittle at small sizes;
+   * the design system uses it for display-scale typography only.
+   */
+  small, .text-xs, .text-sm {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--accent-gold);
+    color: var(--surface);
+  }
+}
+
+/* Respect prefers-reduced-motion globally. Motion components handle the
+ * runtime side per /src/lib/motion-principles.md; this is the CSS safety net
+ * for anything that slips past Motion (e.g. scroll-behavior, transitions).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

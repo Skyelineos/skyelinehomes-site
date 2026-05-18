@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1067" width="1600" height="1067" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1067" fill="#697680"/>
+  <rect x="60" y="60" width="1480" height="947" fill="none" stroke="#F5F1EA" stroke-width="2"/>
+  <g font-family="ui-serif, Georgia, serif" fill="#F5F1EA">
+    <text x="800" y="500" text-anchor="middle" font-size="64" font-weight="500">Finishes</text>
+    <text x="800" y="560" text-anchor="middle" font-size="22" font-weight="400" fill="#F5F1EA" opacity="0.7">Layer 3 placeholder</text>
+  </g>
+</svg>

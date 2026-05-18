@@ -1,0 +1,54 @@
+---
+/**
+ * SEO — meta, OpenGraph, and Twitter Card tags for every page.
+ *
+ * BRAND.md is the source of truth for default copy:
+ *   - meta description defaults to The One Line.
+ *   - og:image is a static brand image (until per-page art is available).
+ *
+ * Per-page values override the defaults via props.
+ */
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  noIndex?: boolean;
+}
+
+const ONE_LINE = "Timeless homes. Built for the life you're building.";
+const SITE_NAME = 'Skyeline Homes';
+
+const {
+  title,
+  description = ONE_LINE,
+  image = '/og-default.jpg',
+  canonical,
+  ogType = 'website',
+  noIndex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — ${ONE_LINE}`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = image.startsWith('http') ? image : new URL(image, Astro.site).href;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noIndex && <meta name="robots" content="noindex,nofollow" />}
+
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />

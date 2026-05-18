@@ -1,0 +1,74 @@
+---
+/**
+ * Featured Work index — project listing.
+ *
+ * Voice register per BRAND.md: "Quiet, magazine-style. Photography does the
+ * talking. Minimal copy."
+ *
+ * Foundation only — real magazine layout in a later prompt. For now the
+ * page lists every published project from the projects collection so the
+ * link to /featured-work/[slug] resolves.
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="Featured Work"
+  description="Custom homes by Skyeline — Utah Valley and the Wasatch Back."
+>
+  <section class="bg-cream pt-32 md:pt-40 pb-16">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Skyeline Homes
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl mt-6">Featured Work</h1>
+      <p class="mt-8 text-muted max-w-2xl">
+        [TODO: copy] Magazine-style intro paragraph — calibrated against BRAND.md
+        index voice register.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-24">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {projects.map((project) => (
+          <li>
+            <a href={`/featured-work/${project.id}`} class="block group">
+              <div class="aspect-[3/2] overflow-hidden bg-line">
+                <ResponsiveImage
+                  src={project.data.heroImage}
+                  alt={`${project.data.name} — ${project.data.location}`}
+                  loading="lazy"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </div>
+              <p
+                class="font-sans text-xs uppercase text-muted mt-6"
+                style="letter-spacing: var(--tracking-eyebrow)"
+              >
+                {project.data.location} · {project.data.yearCompleted}
+              </p>
+              <h2 class="font-display text-3xl md:text-4xl mt-3 group-hover:text-gold transition-colors duration-200">
+                {project.data.name}
+              </h2>
+              <p class="mt-4 text-muted line-clamp-3">{project.data.briefDescription}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {projects.length === 0 && (
+        <p class="text-muted">[TODO: copy] No projects yet.</p>
+      )}
+    </div>
+  </section>
+</Layout>

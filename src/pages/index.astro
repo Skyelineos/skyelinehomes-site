@@ -1,0 +1,64 @@
+---
+/**
+ * Home — the One Line lands here, per /BRAND.md.
+ *
+ * Foundation only. Production copy for the "Why Skyeline" / pillars /
+ * featured projects sections comes in a later prompt.
+ */
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <section class="min-h-screen flex items-center bg-cream">
+    <div class="mx-auto max-w-6xl w-full px-6 md:px-12 py-24">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Skyeline Homes · Utah Valley
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mt-6 max-w-5xl leading-[1.05]">
+        Timeless homes.<br />Built for the life you're building.
+      </h1>
+      <div class="mt-12">
+        <a
+          href="/contact"
+          class="inline-block text-sm uppercase tracking-[0.15em] text-foreground border-b border-gold pb-1 hover:text-gold transition-colors duration-200"
+        >
+          [TODO: hero CTA copy] →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface border-y border-line">
+    <div class="mx-auto max-w-6xl px-6 md:px-12 py-24">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Why Skyeline
+      </p>
+      <p class="font-display text-3xl md:text-4xl mt-6 max-w-3xl">
+        [TODO: copy] The four pillars from BRAND.md render here — Transparent by
+        design · Built by someone who's done every job · One principal. Every
+        project · Timeless, not trendy.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="mx-auto max-w-6xl px-6 md:px-12 py-24">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Featured Work
+      </p>
+      <p class="font-display text-3xl md:text-4xl mt-6 max-w-3xl">
+        [TODO: copy] Three featured projects render here as a magazine-style
+        grid linking to /featured-work/[slug].
+      </p>
+    </div>
+  </section>
+</Layout>

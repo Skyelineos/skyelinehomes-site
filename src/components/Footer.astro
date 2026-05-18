@@ -1,0 +1,93 @@
+---
+/**
+ * Footer — bg-charcoal per BRAND.md's "Premium dark section background" rule.
+ *
+ * Carries:
+ *   - The wordmark + The One Line tagline + The Signoff "Sincerely built."
+ *     (per BRAND.md: both appear together in the footer)
+ *   - Contact info: phone (current GoDaddy site number), email + address
+ *     placeholders, social links
+ *   - Nav repeat, copyright
+ */
+
+import Wordmark from './Wordmark.astro';
+
+const ONE_LINE = "Timeless homes. Built for the life you're building.";
+const SIGNOFF = 'Sincerely built.';
+const PHONE = '208-403-5905';
+const PHONE_HREF = 'tel:+12084035905';
+
+const socials = [
+  { label: 'Instagram', href: 'https://instagram.com/skyelinehomes' },
+  { label: 'Facebook', href: 'https://facebook.com/107965872129954' },
+  { label: 'YouTube', href: 'https://youtube.com/@skyelinehomes' },
+];
+
+const navGroups = [
+  {
+    heading: 'Work',
+    items: [
+      { label: 'Featured Work', href: '/featured-work' },
+      { label: 'Process', href: '/process' },
+      { label: 'Journal', href: '/journal' },
+    ],
+  },
+  {
+    heading: 'Studio',
+    items: [
+      { label: 'About', href: '/about' },
+      { label: 'Team', href: '/team' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-charcoal text-on-dark">
+  <div class="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-5">
+        <Wordmark variant="dark-bg" size="lg" />
+        <p class="font-display text-2xl mt-8 max-w-md leading-snug">{ONE_LINE}</p>
+        <p class="font-sans text-xs uppercase mt-10 text-on-dark/60" style="letter-spacing: var(--tracking-eyebrow)">{SIGNOFF}</p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="font-sans text-xs uppercase text-on-dark/60" style="letter-spacing: var(--tracking-eyebrow)">Contact</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href={PHONE_HREF} class="hover:text-gold transition-colors duration-200">{PHONE}</a></li>
+          <li><span class="text-on-dark/70">[TODO: email]</span></li>
+          <li class="text-on-dark/70">[TODO: address line 1]<br />[TODO: address line 2]</li>
+        </ul>
+        <p class="font-sans text-xs uppercase text-on-dark/60 mt-10" style="letter-spacing: var(--tracking-eyebrow)">Follow</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors duration-200">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 grid grid-cols-2 gap-8">
+        {navGroups.map((group) => (
+          <div>
+            <p class="font-sans text-xs uppercase text-on-dark/60" style="letter-spacing: var(--tracking-eyebrow)">{group.heading}</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              {group.items.map((item) => (
+                <li><a href={item.href} class="hover:text-gold transition-colors duration-200">{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-20 pt-8 border-t border-on-dark/10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-on-dark/60">
+      <p>© {year} Skyeline Homes. All rights reserved.</p>
+      <p>Custom homes — Utah Valley · Heber · Midway</p>
+    </div>
+  </div>
+</footer>

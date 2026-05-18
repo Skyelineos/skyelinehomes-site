@@ -1,0 +1,80 @@
+---
+/**
+ * ResponsiveImage — the single source of truth for raster + SVG rendering.
+ *
+ * Behavior (per the foundation spec):
+ *   - Raster sources (jpg, png, webp): emit a <picture> with AVIF + WebP
+ *     <source> elements and a JPEG fallback <img>. Responsive srcset across
+ *     `widths`. Lazy by default; pass loading="eager" for hero images.
+ *   - SVG sources: emit a single <img> (vector images don't need format
+ *     conversion or srcset — the file IS the responsive asset).
+ *
+ * Source must be a static import or an `image()`-typed Content Collections
+ * field. Plain string paths into /public/ won't work — that's intentional;
+ * /public/ images aren't processed by astro:assets.
+ *
+ * Convention for project imagery (see src/assets/projects/README.md):
+ *   src/assets/projects/<slug>/hero.jpg          (eager, full-bleed)
+ *   src/assets/projects/<slug>/layer-<name>.jpg  (lazy, disassembly module)
+ */
+
+import { Image, Picture } from 'astro:assets';
+import type { ImageMetadata, HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset'> {
+  src: ImageMetadata;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  /**
+   * Responsive sizes attribute. Defaults to a sensible full-width pattern.
+   * Override for grid cards (e.g. "(min-width: 768px) 50vw, 100vw").
+   */
+  sizes?: string;
+  /** Widths to generate for the srcset. */
+  widths?: number[];
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  loading = 'lazy',
+  decoding = 'async',
+  sizes = '(min-width: 1280px) 1200px, (min-width: 768px) 80vw, 100vw',
+  widths = [400, 800, 1200, 1600, 2000],
+  class: className,
+  ...rest
+} = Astro.props;
+
+const isVector = src.format === 'svg';
+// Cap widths to the source's intrinsic width — astro:assets won't upscale,
+// and asking for larger sizes just generates duplicates.
+const effectiveWidths = widths.filter((w) => w <= src.width);
+const widthList = effectiveWidths.length > 0 ? effectiveWidths : [src.width];
+---
+
+{isVector ? (
+  <Image
+    src={src}
+    alt={alt}
+    loading={loading}
+    decoding={decoding}
+    class={className}
+    {...rest}
+  />
+) : (
+  <Picture
+    src={src}
+    alt={alt}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    loading={loading}
+    decoding={decoding}
+    sizes={sizes}
+    widths={widthList}
+    class={className}
+    pictureAttributes={{ class: className }}
+    {...rest}
+  />
+)}

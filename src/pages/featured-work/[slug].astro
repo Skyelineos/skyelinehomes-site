@@ -1,0 +1,49 @@
+---
+/**
+ * Project detail — /featured-work/[slug].
+ *
+ * Scope per the foundation prompt: render the project's name and brief
+ * description only. The Featured Work disassembly interaction (the one
+ * signature long-form motion moment per /BRAND.md) is built in a later
+ * prompt and will live at src/components/featured-work/Disassembly.tsx.
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { name, location, yearCompleted, briefDescription } = project.data;
+---
+
+<Layout title={name} description={briefDescription}>
+  <section class="bg-cream pt-32 md:pt-40 pb-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        {location} · {yearCompleted}
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl mt-6">{name}</h1>
+      <p class="mt-10 text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl">
+        {briefDescription}
+      </p>
+      <p class="mt-12 text-sm text-muted">
+        [TODO: disassembly module renders here in a later prompt — see
+        src/lib/motion-principles.md for constraints]
+      </p>
+    </div>
+  </section>
+</Layout>

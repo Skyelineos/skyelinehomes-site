@@ -1,0 +1,73 @@
+---
+/**
+ * Layout — the single shared shell every page uses.
+ *
+ * Owns:
+ *   - <head>: charset, viewport, favicon, SEO/OG, Plausible script tag
+ *   - <body>: header (fixed, blur-on-scroll), <slot />, footer
+ *
+ * Per-page customization flows through props that pass to <SEO />.
+ */
+
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.tsx';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  noIndex?: boolean;
+  /** When true, header starts in scrolled (frosted) state from the very top.
+   *  Use on pages without a transparent hero (e.g. Contact, Journal). */
+  solidHeader?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  canonical,
+  ogType,
+  noIndex,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#F5F1EA" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      canonical={canonical}
+      ogType={ogType}
+      noIndex={noIndex}
+    />
+
+    <!--
+      Plausible analytics — TODO: Tyler will provide the Plausible domain.
+      When the domain is known, uncomment and set data-domain accordingly.
+
+      <script defer data-domain="skyelinehomes.com" src="https://plausible.io/js/script.js"></script>
+    -->
+  </head>
+  <body class="bg-cream text-foreground font-sans antialiased min-h-screen flex flex-col">
+    <Header client:load />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

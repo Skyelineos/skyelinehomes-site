@@ -1,0 +1,68 @@
+---
+/**
+ * Wordmark — text placeholder for the Skyeline Homes logo.
+ *
+ * The real logo (per /BRAND.md) is a wordmark + gray mountains + gold sun
+ * across four background variants. Tyler will provide the PNGs at
+ * src/assets/brand/logo-{variant}-bg.png; until then this component renders
+ * a Bodoni Moda text wordmark coloured to match the section background.
+ *
+ * Variants map to BRAND.md's "Logo usage" section. Size is a coarse scale
+ * (footer / header / hero).
+ *
+ * TODO: logo PNG — once the four src/assets/brand/logo-*-bg.png files exist,
+ * swap the inner text for <Image src={...} /> based on the variant prop.
+ */
+
+interface Props {
+  variant?: 'light-bg' | 'dark-bg' | 'taupe-bg' | 'slate-bg';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string | null;
+  class?: string;
+}
+
+const {
+  variant = 'light-bg',
+  size = 'md',
+  href = '/',
+  class: className = '',
+} = Astro.props;
+
+const colorClass = {
+  'light-bg': 'text-foreground',
+  'dark-bg': 'text-on-dark',
+  'taupe-bg': 'text-cream',
+  'slate-bg': 'text-on-dark',
+}[variant];
+
+const sunColorClass = {
+  'light-bg': 'text-gold',
+  'dark-bg': 'text-gold',
+  'taupe-bg': 'text-gold',
+  'slate-bg': 'text-gold',
+}[variant];
+
+const wordmarkSize = {
+  sm: 'text-xl',
+  md: 'text-2xl',
+  lg: 'text-4xl',
+}[size];
+
+const subSize = {
+  sm: 'text-[0.55rem]',
+  md: 'text-[0.65rem]',
+  lg: 'text-xs',
+}[size];
+
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  {...(href ? { href } : {})}
+  class:list={['inline-flex items-baseline gap-2 leading-none', colorClass, className]}
+  aria-label="Skyeline Homes"
+>
+  <span class={`font-display ${wordmarkSize} tracking-tight`}>Skyeline</span>
+  <span class={sunColorClass} aria-hidden="true">·</span>
+  <span class={`font-sans ${subSize} uppercase tracking-[0.18em]`}>Homes</span>
+</Tag>

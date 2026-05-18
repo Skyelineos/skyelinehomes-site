@@ -1,0 +1,55 @@
+---
+/**
+ * Journal index — voice register per BRAND.md: "Educational, specific. Posts
+ * that teach prospects what to look for in a builder."
+ */
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+
+const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Layout title="Journal" description="Notes from the field on custom building.">
+  <section class="bg-cream pt-32 md:pt-40 pb-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Notes from the field
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl mt-6">Journal</h1>
+
+      {posts.length === 0 ? (
+        <p class="mt-10 text-muted max-w-2xl">
+          [TODO: copy] Posts render here once entries land in
+          src/content/posts/. Schema in src/content.config.ts; .md or .mdx
+          supported.
+        </p>
+      ) : (
+        <ul class="mt-16 space-y-12">
+          {posts.map((post) => (
+            <li>
+              <a href={`/journal/${post.id.replace(/\.(mdx?|md)$/, '')}`} class="block group">
+                <p
+                  class="font-sans text-xs uppercase text-muted"
+                  style="letter-spacing: var(--tracking-eyebrow)"
+                >
+                  {post.data.category} · {dateFmt.format(post.data.publishedAt)}
+                </p>
+                <h2 class="font-display text-3xl mt-3 group-hover:text-gold transition-colors duration-200">
+                  {post.data.title}
+                </h2>
+                <p class="mt-4 text-muted max-w-2xl">{post.data.excerpt}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Layout>

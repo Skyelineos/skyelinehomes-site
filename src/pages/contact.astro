@@ -1,0 +1,40 @@
+---
+/**
+ * Contact — voice register per BRAND.md: "Direct, calming. Reduce anxiety.
+ * 'We respond within one business day.'"
+ *
+ * The form is a React island. /api/lead is stubbed (see ContactForm.tsx).
+ */
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/contact/ContactForm.tsx';
+---
+
+<Layout
+  title="Contact"
+  description="Begin a conversation with Skyeline Homes."
+>
+  <section class="bg-cream pt-32 md:pt-40 pb-24">
+    <div class="mx-auto max-w-3xl px-6 md:px-12">
+      <p
+        class="font-sans text-xs uppercase text-muted"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Begin
+      </p>
+      <h1 class="font-display text-5xl md:text-7xl mt-6">Contact</h1>
+      <p class="mt-8 text-muted max-w-xl">
+        [TODO: copy] Calibrate to BRAND.md contact voice — direct, calming.
+        Include the one-business-day promise.
+      </p>
+
+      <div class="mt-16">
+        <ContactForm client:load />
+      </div>
+
+      <p class="mt-16 text-sm text-muted">
+        Prefer the phone?{' '}
+        <a href="tel:+12084035905" class="text-foreground hover:text-gold transition-colors duration-200">208-403-5905</a>
+      </p>
+    </div>
+  </section>
+</Layout>
