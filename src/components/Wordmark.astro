@@ -1,68 +1,95 @@
 ---
 /**
- * Wordmark — text placeholder for the Skyeline Homes logo.
+ * Wordmark — Skyeline Homes brand mark.
  *
- * The real logo (per /BRAND.md) is a wordmark + gray mountains + gold sun
- * across four background variants. Tyler will provide the PNGs at
- * src/assets/brand/logo-{variant}-bg.png; until then this component renders
- * a Bodoni Moda text wordmark coloured to match the section background.
+ * Renders one of the eight asset variants in src/assets/brand/. Routed
+ * through Astro's <Image> so each variant gets responsive optimization
+ * and explicit width/height attributes (CLS-safe).
  *
- * Variants map to BRAND.md's "Logo usage" section. Size is a coarse scale
- * (footer / header / hero).
+ * Two families, four backgrounds each:
+ *   - wordmark-*  : SKYELINE alone (no HOMES). Compact, fits header heights.
+ *   - logo-*      : Full lockup — mountain icon + SKYELINE + HOMES. Vertical,
+ *                   wants room to breathe (footer, hero crests).
  *
- * TODO: logo PNG — once the four src/assets/brand/logo-*-bg.png files exist,
- * swap the inner text for <Image src={...} /> based on the variant prop.
+ * Background suffixes per /BRAND.md "Logo usage":
+ *   - light  : bg-cream / bg-surface
+ *   - dark   : bg-charcoal
+ *   - taupe  : bg-taupe
+ *   - slate  : bg-slate
+ *
+ * Sizing: a sensible default height per family. Override with a Tailwind
+ * height class via `class` (e.g. `class="h-8"`) and `w-auto` will keep the
+ * aspect ratio.
+ *
+ * The transparent variant (logo-transparent.png) is intentionally NOT
+ * exposed as a variant here — it's reserved for direct manual use over
+ * photography overlays, where the consumer picks placement and size.
  */
 
+import { Image } from 'astro:assets';
+
+import wordmarkLight from '../assets/brand/wordmark-light-bg.png';
+import wordmarkDark from '../assets/brand/wordmark-dark-bg.png';
+import wordmarkTaupe from '../assets/brand/wordmark-taupe-bg.png';
+import wordmarkSlate from '../assets/brand/wordmark-slate-bg.png';
+import logoLight from '../assets/brand/logo-light-bg.png';
+import logoDark from '../assets/brand/logo-dark-bg.png';
+import logoTaupe from '../assets/brand/logo-taupe-bg.png';
+import logoSlate from '../assets/brand/logo-slate-bg.png';
+
+type Variant =
+  | 'wordmark-light'
+  | 'wordmark-dark'
+  | 'wordmark-taupe'
+  | 'wordmark-slate'
+  | 'logo-light'
+  | 'logo-dark'
+  | 'logo-taupe'
+  | 'logo-slate';
+
 interface Props {
-  variant?: 'light-bg' | 'dark-bg' | 'taupe-bg' | 'slate-bg';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: Variant;
+  /** Wrap in a link. Pass `null` to render as a plain inline-block. */
   href?: string | null;
+  /** Extra classes for the <img>. Default sizing applies if omitted. */
   class?: string;
+  /** Use 'eager' for above-the-fold (header, hero). 'lazy' otherwise. */
+  loading?: 'lazy' | 'eager';
+  /** Override accessible name. Defaults to the brand. */
+  alt?: string;
 }
 
 const {
-  variant = 'light-bg',
-  size = 'md',
+  variant = 'wordmark-light',
   href = '/',
-  class: className = '',
+  class: className,
+  loading = 'eager',
+  alt = 'Skyeline Homes',
 } = Astro.props;
 
-const colorClass = {
-  'light-bg': 'text-foreground',
-  'dark-bg': 'text-on-dark',
-  'taupe-bg': 'text-cream',
-  'slate-bg': 'text-on-dark',
-}[variant];
+const SOURCES = {
+  'wordmark-light': wordmarkLight,
+  'wordmark-dark': wordmarkDark,
+  'wordmark-taupe': wordmarkTaupe,
+  'wordmark-slate': wordmarkSlate,
+  'logo-light': logoLight,
+  'logo-dark': logoDark,
+  'logo-taupe': logoTaupe,
+  'logo-slate': logoSlate,
+} as const;
 
-const sunColorClass = {
-  'light-bg': 'text-gold',
-  'dark-bg': 'text-gold',
-  'taupe-bg': 'text-gold',
-  'slate-bg': 'text-gold',
-}[variant];
+const src = SOURCES[variant];
+const isLogo = variant.startsWith('logo-');
+const defaultSize = isLogo ? 'h-16 w-auto' : 'h-7 w-auto';
+const imgClass = [defaultSize, className].filter(Boolean).join(' ');
 
-const wordmarkSize = {
-  sm: 'text-xl',
-  md: 'text-2xl',
-  lg: 'text-4xl',
-}[size];
-
-const subSize = {
-  sm: 'text-[0.55rem]',
-  md: 'text-[0.65rem]',
-  lg: 'text-xs',
-}[size];
-
-const Tag = href ? 'a' : 'div';
+const Tag = href ? 'a' : 'span';
 ---
 
 <Tag
   {...(href ? { href } : {})}
-  class:list={['inline-flex items-baseline gap-2 leading-none', colorClass, className]}
-  aria-label="Skyeline Homes"
+  class="inline-flex items-center leading-none"
+  aria-label={alt}
 >
-  <span class={`font-display ${wordmarkSize} tracking-tight`}>Skyeline</span>
-  <span class={sunColorClass} aria-hidden="true">·</span>
-  <span class={`font-sans ${subSize} uppercase tracking-[0.18em]`}>Homes</span>
+  <Image src={src} alt={alt} loading={loading} class={imgClass} />
 </Tag>

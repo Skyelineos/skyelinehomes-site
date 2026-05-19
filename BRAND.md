@@ -204,16 +204,40 @@ temptation to add one.
 | `--border`        | `#E5DFD3` | Subtle borders, dividers. |
 | `--destructive`   | `#B23A3A` | Errors only. Never decorative. |
 
+### Color usage philosophy
+
+Taupe (`#C4B79C`) and slate (`#697680`) are **signature brand colors, equal
+in importance to cream and charcoal**. They appear as full section
+backgrounds throughout the site, not as occasional accents. This is what
+keeps a Skyeline page from reading as another "white site with photos" —
+the palette itself is part of the brand.
+
+Pages should cycle through cream → taupe → slate → charcoal rhythms like a
+magazine layout. A page that stays on cream from top to bottom is wrong, no
+matter how good the photography or copy is. A page that uses taupe or slate
+as a thin border or a single button is also wrong — these colors are full
+sections or they're nothing.
+
+This philosophy directly shapes the four logo variants (one per background
+color) and the four wordmark variants in `src/assets/brand/`. The asset
+library exists because Skyeline pages will live on all four.
+
 ### Background rhythm
 
-A Skyeline page should never be flat. It should move through registers like
-a magazine layout:
+A Skyeline page should never be flat. It moves through full-bleed sections
+in a deliberate sequence:
 
-- Cream is the default.
-- Sections of taupe, slate, or charcoal create rhythm and pacing.
-- Pure white is reserved for surfaces (cards, image frames).
-- Gold is the smallest amount of color on any page — it should feel earned,
-  not sprinkled.
+- **Cream** is the page's default register — usually the hero opens here.
+- **Taupe** and **slate** are equal first-class section backgrounds. A long
+  page typically uses both at least once. Don't reserve them for "accent"
+  duty.
+- **Charcoal** is the premium dark register — footer always, occasional
+  full-bleed feature sections (hero overlays, the project disassembly
+  module's loading state).
+- Pure **white** is a surface color only — cards, image frames, modal
+  panels. Never a section background.
+- **Gold** is the smallest amount of color on any page — it should feel
+  earned, not sprinkled.
 
 ### Typography
 

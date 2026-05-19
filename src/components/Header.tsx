@@ -1,22 +1,27 @@
 /**
- * Header — React island so we can own scroll state and the mobile menu.
+ * Header — single React island that owns scroll state and the mobile menu.
  *
- * Behavior:
- *   - Initial: transparent over the hero/first section.
- *   - After scrolling past ~80px: switches to a frosted cream backdrop
- *     (backdrop-blur + bg-cream/80), with a hairline bottom border.
- *   - Mobile (<md): hamburger toggles a full-height cream panel.
+ * Visual contract (per Tyler's "premium pattern" spec — Studio McGee /
+ * Pearson Design Group register):
+ *   - Logo: logo-transparent.png ONLY. The full SKYELINE/HOMES lockup
+ *     with mountain icon + gold sun, no baked-in background. Renders
+ *     exactly once. Never the wordmark variant.
+ *   - At scrollY ≤ 10px: header background is transparent. Hero shows
+ *     through and gets full visual weight.
+ *   - At scrollY > 10px: header background fades to solid bg-cream with
+ *     a 1px border-line bottom seam. No drop shadow, no frosted blur.
+ *   - Transition: 200ms ease-out on background-color + border-color.
+ *   - Logo + nav stay in their normal dark text color at every scroll
+ *     position; every section background on the site sits behind the
+ *     cream backdrop once the user scrolls past the hero.
  *
- * Per /BRAND.md motion principles, the transparent → blurred transition is
- * a 240ms CSS transition (small state change, not a keyframe animation).
- * Motion (Framer Motion) is reserved for content reveals + the Featured
- * Work disassembly.
- *
- * The wordmark inside is a text placeholder; once src/assets/brand/logo-*.png
- * exists this is the swap point (see src/components/Wordmark.astro).
+ * prefers-reduced-motion: the 200ms fade is snapped to ~0 by the global
+ * CSS safety net in src/styles/global.css. No component-level branch
+ * needed.
  */
 
 import { useEffect, useState } from 'react';
+import logoTransparent from '../assets/brand/logo-transparent.png';
 
 const NAV = [
   { label: 'Featured Work', href: '/featured-work' },
@@ -32,37 +37,41 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
 
   const headerBgClass = scrolled
-    ? 'bg-cream/80 backdrop-blur-md border-b border-line/60'
+    ? 'bg-cream border-b border-line'
     : 'bg-transparent border-b border-transparent';
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter,border-color] duration-300 ease-out ${headerBgClass}`}
+        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-200 ease-out ${headerBgClass}`}
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-12 h-16 md:h-20 flex items-center justify-between">
-          <a href="/" className="inline-flex items-baseline gap-2 leading-none text-foreground" aria-label="Skyeline Homes — home">
-            <span className="font-display text-2xl tracking-tight">Skyeline</span>
-            <span className="text-gold" aria-hidden="true">·</span>
-            <span className="font-sans text-[0.65rem] uppercase tracking-[0.18em]">Homes</span>
+        <div className="mx-auto max-w-7xl px-6 md:px-12 py-8 flex items-center justify-between">
+          <a
+            href="/"
+            className="inline-flex items-center leading-none"
+            aria-label="Skyeline Homes — home"
+          >
+            <img
+              src={logoTransparent.src}
+              width={logoTransparent.width}
+              height={logoTransparent.height}
+              alt="Skyeline Homes"
+              className="h-12 md:h-16 w-auto"
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm">
@@ -103,7 +112,7 @@ export default function Header() {
 
       <div
         id="mobile-nav"
-        className={`md:hidden fixed inset-0 z-30 bg-cream pt-24 px-6 transition-opacity duration-300 ease-out ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        className={`md:hidden fixed inset-0 z-30 bg-cream pt-32 px-6 transition-opacity duration-300 ease-out ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         aria-hidden={!menuOpen}
       >
         <nav className="flex flex-col gap-6 text-2xl font-display">
