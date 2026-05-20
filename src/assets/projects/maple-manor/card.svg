@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="1000" fill="#C4B79C"/>
+  <g font-family="ui-serif, Georgia, serif" fill="#1A1A1A">
+    <text x="400" y="500" text-anchor="middle" font-size="36" font-weight="500">Maple Manor</text>
+    <text x="400" y="540" text-anchor="middle" font-size="13" font-weight="400" opacity="0.55" font-style="italic">watercolor rendering — placeholder</text>
+  </g>
+</svg>

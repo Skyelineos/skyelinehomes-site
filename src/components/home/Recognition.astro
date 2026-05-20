@@ -1,0 +1,31 @@
+---
+/**
+ * Section 7 — Recognition.
+ * Background: taupe. Centered, narrow column, generous vertical padding.
+ *
+ * Single-statement treatment (Studio McGee register), NOT a logo row.
+ * Pattern B from the build spec: italic Bodoni Moda statement + Inter
+ * uppercase line below.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+---
+
+<section class="bg-taupe py-32 md:py-40 lg:py-48">
+  <div class="mx-auto max-w-2xl px-6 md:px-12 text-center">
+    <FadeInOnView duration={0.6} client:visible>
+      <p
+        class="font-display italic text-foreground leading-tight"
+        style="font-size: clamp(1.25rem, 2.25vw, 1.75rem)"
+      >
+        Three years. Three Parades.
+      </p>
+      <p
+        class="mt-6 font-sans text-xs uppercase text-foreground/70"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Utah Valley Parade of Homes · 2024 · 2025 · 2026
+      </p>
+    </FadeInOnView>
+  </div>
+</section>

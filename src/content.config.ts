@@ -28,8 +28,22 @@ const projects = defineCollection({
       sqFt: z.number().int().positive(),
       yearCompleted: z.number().int().min(2010).max(2100),
       architecturalStyle: z.string(),
+      /**
+       * Market segment per /BRAND.md "two distinct markets" framing.
+       * Typical values: "Utah County", "Mountain homes" (Heber/Midway),
+       * "Out of state". Free-form to allow future markets without a
+       * schema change.
+       */
+      market: z.string(),
       briefDescription: z.string(),
       heroImage: image(),
+      /**
+       * Asset register for the hero image. Drives the homepage Featured
+       * Work card's visual treatment — watercolor renderings carry a thin
+       * border-line hairline; photos render edge-to-edge. Defaults to
+       * "photo" so a project entry can omit it once real photography lands.
+       */
+      imageRendering: z.enum(['watercolor', 'photo']).default('photo'),
       layers: z.array(
         z.object({
           type: z.string(),

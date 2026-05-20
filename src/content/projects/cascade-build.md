@@ -14,10 +14,12 @@ slug: "cascade-build"
 location: "Mapleton, Utah"
 sqFt: 6840
 yearCompleted: 2025
-architecturalStyle: "Modern mountain"
+architecturalStyle: "Mountain modern"
+market: "Utah County"
 briefDescription: "[TODO: copy] A 6,800 sq ft custom home tucked against the Mapleton bench, designed around the family's east-facing views of the Wasatch and a rhythm of indoor-outdoor living."
 
 heroImage: "../../assets/projects/cascade-build/hero.svg"
+imageRendering: "watercolor"
 
 # Layers feed the Featured Work disassembly interaction (built in a later prompt).
 # Order matters — layers render bottom-up, foundation first.

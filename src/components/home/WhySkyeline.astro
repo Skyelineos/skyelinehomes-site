@@ -1,0 +1,37 @@
+---
+/**
+ * Section 3 — Why Skyeline (the Four Pillars).
+ * Background: taupe. 4-column grid on lg, 2×2 on md, stacked on mobile.
+ *
+ * Pillar copy is verbatim from /BRAND.md — see PillarGrid.tsx for the data.
+ * No gold appears in this section.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import PillarGrid from './PillarGrid.tsx';
+---
+
+<section class="bg-taupe py-24 md:py-32 lg:py-40">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="text-center max-w-2xl mx-auto">
+        <p
+          class="font-sans text-xs uppercase text-slate"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Why Skyeline
+        </p>
+        <h2
+          class="font-display mt-6 text-foreground leading-[1.1]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+        >
+          Four pillars. One company.
+        </h2>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-16 md:mt-20">
+      <PillarGrid client:visible />
+    </div>
+  </div>
+</section>

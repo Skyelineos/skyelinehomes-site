@@ -1,0 +1,81 @@
+---
+/**
+ * Section 8 — Also from Skyeline (Nicole Rhoton, interior design).
+ * Background: slate. Text: cream.
+ *
+ * Two-column on lg. Left: interior photo (placeholder). Right: copy + CTA.
+ * Visual hierarchy: this is a CALLOUT, not co-billing. Smaller headline
+ * scale than Section 2. Single image, not a gallery.
+ *
+ * Gold appearances #1 and #2 of the page's three live here:
+ *   1. The "Also from Skyeline" eyebrow — gold text.
+ *   2. The "Visit interior design" outline button — gold border + text,
+ *      hover state flips to gold fill + slate text.
+ * The third (and final) gold appearance is the Closing CTA fill in Section 9.
+ *
+ * Per the audit decision, interior design assets live at
+ * src/assets/interior-design/ (mirrors the /interior-design URL slug —
+ * one brand, multiple services, Model B). This overrides the original
+ * build spec which suggested src/assets/brand/.
+ */
+
+import { Image } from 'astro:assets';
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+
+// PLACEHOLDER: Nicole-designed interior, architectural register, single
+// hero image. Light-flooded, cream walls, white oak floors, brass and
+// matte black hardware. Swap this .svg import for the real .jpg once the
+// photo asset lands at src/assets/interior-design/nicole-interior.jpg.
+import nicoleInterior from '../../assets/interior-design/nicole-interior.svg';
+---
+
+<section class="bg-slate py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-20 items-center">
+      <FadeInOnView client:visible>
+        <!-- PLACEHOLDER: Nicole-designed interior, architectural register, single hero image -->
+        <div class="aspect-[4/3] overflow-hidden">
+          <Image
+            src={nicoleInterior}
+            alt="Interior designed by Nicole Rhoton"
+            loading="lazy"
+            widths={[600, 900, 1200, 1600]}
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </FadeInOnView>
+
+      <FadeInOnView client:visible>
+        <p
+          class="font-sans text-xs uppercase text-gold"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Also from Skyeline
+        </p>
+        <h2
+          class="font-display mt-6 leading-[1.1]"
+          style="font-size: clamp(1.875rem, 3.5vw, 2.5rem)"
+        >
+          Interior design by Nicole Rhoton.
+        </h2>
+        <div class="mt-8 max-w-lg space-y-5 text-on-dark/90 leading-relaxed">
+          <p>
+            Nicole Rhoton is Skyeline's in-house interior designer — a working practice, not a brand extension. She takes a small number of projects each year so the work stays specific.
+          </p>
+          <p>
+            Skyeline build clients work with her at preferred rates; independent clients work with her on her own terms. Hard design — architectural surfaces, millwork, lighting — and soft design — textiles, furniture, art — are offered separately. The same standard runs through both.
+          </p>
+        </div>
+        <a
+          href="/interior-design"
+          class="inline-flex items-center gap-2 mt-10 border border-gold text-gold px-7 py-3 font-sans text-xs uppercase hover:bg-gold hover:text-slate transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Visit interior design
+          <span aria-hidden="true">→</span>
+        </a>
+      </FadeInOnView>
+    </div>
+  </div>
+</section>

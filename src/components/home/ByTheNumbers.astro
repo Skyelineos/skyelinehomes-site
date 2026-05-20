@@ -1,0 +1,38 @@
+---
+/**
+ * Section 5 — By the Numbers.
+ * Background: charcoal. Text: cream.
+ *
+ * Four large stat blocks with scroll-triggered count-up (see StatGrid.tsx).
+ * Figures from /BRAND.md: 9 / 4 / 3 / $15M+. The "(7 delivered, 2 closing
+ * this month)" caveat under the "9" stat is intentionally omitted — the 9
+ * stands per the build spec default.
+ *
+ * No gold appears in this section. Size carries the section.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import StatGrid from './StatGrid.tsx';
+---
+
+<section class="bg-charcoal py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="text-center max-w-2xl mx-auto">
+        <p
+          class="font-sans text-xs uppercase text-on-dark/60"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          By the Numbers
+        </p>
+        <p class="font-sans text-xl mt-6 text-on-dark">
+          What three years of building looks like.
+        </p>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-16 md:mt-20">
+      <StatGrid client:visible />
+    </div>
+  </div>
+</section>

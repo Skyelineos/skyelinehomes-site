@@ -1,0 +1,89 @@
+---
+/**
+ * Section 6 — Featured Work (teaser).
+ * Background: cream. 3-card magazine grid via FeaturedWorkGrid.tsx.
+ *
+ * Source of truth: the projects Content Collection. This component pulls
+ * the first two `featured: true` entries (sorted by `order`) and appends
+ * one hardcoded TBD slot while the third project is still unnamed. The
+ * watercolor / photo treatment is driven by each entry's `imageRendering`
+ * field — no hardcoded mapping per-slug.
+ *
+ * "See all work" link wires to /featured-work (existing project index).
+ */
+
+import { getCollection } from 'astro:content';
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import FeaturedWorkGrid, { type CardData } from './FeaturedWorkGrid.tsx';
+import tbdThirdCover from '../../assets/projects/tbd-third/card.svg';
+
+const featuredProjects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const ccCards: CardData[] = featuredProjects.map((p) => ({
+  href: `/featured-work/${p.id}`,
+  image: {
+    src: p.data.heroImage.src,
+    width: p.data.heroImage.width,
+    height: p.data.heroImage.height,
+  },
+  market: p.data.market,
+  title: p.data.name,
+  descriptor: `${p.data.architecturalStyle}. ${p.data.location.split(',')[0].trim()}, ${p.data.yearCompleted}.`,
+  rendering: p.data.imageRendering,
+}));
+
+// PLACEHOLDER: third card stays hardcoded until the project is named.
+const tbdCard: CardData = {
+  href: '/featured-work/tbd',
+  image: {
+    src: tbdThirdCover.src,
+    width: tbdThirdCover.width,
+    height: tbdThirdCover.height,
+  },
+  market: 'Utah County',
+  title: 'Project name TBD',
+  descriptor: 'Parade of Homes 2025. Spanish Fork.',
+  rendering: 'photo',
+};
+
+const cards: CardData[] = [...ccCards, tbdCard];
+---
+
+<section class="bg-cream py-24 md:py-32 lg:py-40">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="max-w-3xl">
+        <p
+          class="font-sans text-xs uppercase text-slate"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Featured Work
+        </p>
+        <h2
+          class="font-display mt-6 text-foreground leading-[1.1]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+        >
+          A few recent builds.
+        </h2>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-14 md:mt-20">
+      <FeaturedWorkGrid cards={cards} client:visible />
+    </div>
+
+    <FadeInOnView className="mt-16 md:mt-20 text-center" client:visible>
+      <a
+        href="/featured-work"
+        class="inline-flex items-center gap-2 font-sans text-xs uppercase text-slate border-b border-transparent hover:border-slate pb-1 transition-colors duration-200"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        See all work
+        <span aria-hidden="true">→</span>
+      </a>
+    </FadeInOnView>
+  </div>
+</section>

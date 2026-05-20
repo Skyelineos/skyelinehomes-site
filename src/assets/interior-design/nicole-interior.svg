@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1200" fill="#F5F1EA"/>
+  <rect x="60" y="60" width="1480" height="1080" fill="none" stroke="#697680" stroke-width="1" opacity="0.25"/>
+  <g font-family="ui-serif, Georgia, serif" fill="#1A1A1A">
+    <text x="800" y="600" text-anchor="middle" font-size="40" font-weight="500">Interior</text>
+    <text x="800" y="650" text-anchor="middle" font-size="16" font-weight="400" opacity="0.55" font-style="italic">designed by Nicole Rhoton — placeholder</text>
+  </g>
+</svg>

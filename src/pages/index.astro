@@ -1,15 +1,43 @@
 ---
 /**
- * Home — the One Line lands here, per /BRAND.md.
+ * Home — Skyeline Homes.
  *
- * Foundation only. Production copy for the "Why Skyeline" / pillars /
- * featured projects sections comes in a later prompt.
+ * Thin composition file. The hero (Section 1) is LOCKED — the One Line lands
+ * here, scroll-fade via HeroScrollFade, and the CTA stays a placeholder
+ * until Tyler writes it. Sections 2–9 live as their own .astro components
+ * under src/components/home/.
+ *
+ * Magazine rhythm (no two adjacent sections share a background):
+ *   1. Hero            — cream (locked)
+ *   2. FounderTyler    — cream
+ *   3. WhySkyeline     — taupe
+ *   4. CostPlus + OS   — slate
+ *   5. ByTheNumbers    — charcoal
+ *   6. FeaturedWork    — cream
+ *   7. Recognition     — taupe
+ *   8. AlsoFromSkyeline — slate
+ *   9. ClosingCTA      — charcoal
+ *
+ * The site Footer (rendered by Layout) sits on charcoal too — that's the
+ * closing register continuing through the page bottom. Section 9 is NOT
+ * the footer; it's the homepage's closing CTA block.
  */
+
 import Layout from '../layouts/Layout.astro';
 import HeroScrollFade from '../components/home/HeroScrollFade.tsx';
+
+import FounderTyler from '../components/home/FounderTyler.astro';
+import WhySkyeline from '../components/home/WhySkyeline.astro';
+import CostPlusSkyelineOS from '../components/home/CostPlusSkyelineOS.astro';
+import ByTheNumbers from '../components/home/ByTheNumbers.astro';
+import FeaturedWork from '../components/home/FeaturedWork.astro';
+import Recognition from '../components/home/Recognition.astro';
+import AlsoFromSkyeline from '../components/home/AlsoFromSkyeline.astro';
+import ClosingCTA from '../components/home/ClosingCTA.astro';
 ---
 
 <Layout>
+  {/* Section 1 — Hero (LOCKED). The One Line per /BRAND.md. */}
   <HeroScrollFade
     className="min-h-screen flex items-center bg-cream"
     client:load
@@ -35,34 +63,12 @@ import HeroScrollFade from '../components/home/HeroScrollFade.tsx';
     </div>
   </HeroScrollFade>
 
-  <section class="bg-surface border-y border-line">
-    <div class="mx-auto max-w-6xl px-6 md:px-12 py-24">
-      <p
-        class="font-sans text-xs uppercase text-muted"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        Why Skyeline
-      </p>
-      <p class="font-display text-3xl md:text-4xl mt-6 max-w-3xl">
-        [TODO: copy] The four pillars from BRAND.md render here — Transparent by
-        design · Built by someone who's done every job · One principal. Every
-        project · Timeless, not trendy.
-      </p>
-    </div>
-  </section>
-
-  <section class="bg-cream">
-    <div class="mx-auto max-w-6xl px-6 md:px-12 py-24">
-      <p
-        class="font-sans text-xs uppercase text-muted"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        Featured Work
-      </p>
-      <p class="font-display text-3xl md:text-4xl mt-6 max-w-3xl">
-        [TODO: copy] Three featured projects render here as a magazine-style
-        grid linking to /featured-work/[slug].
-      </p>
-    </div>
-  </section>
+  <FounderTyler />
+  <WhySkyeline />
+  <CostPlusSkyelineOS />
+  <ByTheNumbers />
+  <FeaturedWork />
+  <Recognition />
+  <AlsoFromSkyeline />
+  <ClosingCTA />
 </Layout>

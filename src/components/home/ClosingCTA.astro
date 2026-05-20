@@ -1,0 +1,64 @@
+---
+/**
+ * Section 9 — Closing CTA (homepage closing block).
+ * Background: charcoal. Text: cream.
+ *
+ * NOT the site footer. The site footer lives in src/components/Footer.astro
+ * with its own logo-dark-bg lockup, navigation, and copyright — Layout
+ * renders it separately. This section is the homepage's closing CTA block
+ * only.
+ *
+ * Gold appearance #3 of three: the "Start a project" button is gold fill
+ * with charcoal text — earned and final.
+ *
+ * "Sincerely built." is The Signoff from /BRAND.md. Appears here and only
+ * here on the homepage. Small italic closing beat, not a headline.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+---
+
+<section class="bg-charcoal py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-3xl px-6 md:px-12 text-center">
+    <FadeInOnView client:visible>
+      <p
+        class="font-sans text-xs uppercase text-on-dark/60"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Start
+      </p>
+      <h2
+        class="font-display mt-6 leading-[1.05]"
+        style="font-size: clamp(2.5rem, 5vw, 4.5rem)"
+      >
+        Building something? Let's talk.
+      </h2>
+      <p class="mt-8 text-on-dark/70 leading-relaxed max-w-xl mx-auto">
+        Custom homes take time. Starting the conversation early shapes everything that follows.
+      </p>
+
+      <div class="mt-12">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 bg-gold text-charcoal px-9 py-4 font-sans text-xs uppercase hover:bg-gold/90 transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Start a project
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- PLACEHOLDER: phone (208 area code) and email — confirm with Tyler -->
+      <p
+        class="mt-12 font-sans text-xs uppercase text-on-dark/60"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        [TODO: contact line — phone · email]
+      </p>
+
+      <p class="mt-10 font-display italic text-sm text-on-dark/50">
+        Sincerely built.
+      </p>
+    </FadeInOnView>
+  </div>
+</section>
