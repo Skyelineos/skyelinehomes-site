@@ -39,25 +39,25 @@ import ClosingCTA from '../components/home/ClosingCTA.astro';
 <Layout>
   {/* Section 1 — Hero (LOCKED). The One Line per /BRAND.md. */}
   <HeroScrollFade
-    className="min-h-screen flex items-center bg-cream"
+    className="min-h-[85vh] flex items-center bg-cream"
     client:load
   >
-    <div class="mx-auto max-w-6xl w-full px-6 md:px-12 py-24">
+    <div class="mx-auto max-w-6xl w-full px-6 md:px-12 py-12 md:py-16">
       <p
         class="font-sans text-xs uppercase text-muted"
         style="letter-spacing: var(--tracking-eyebrow)"
       >
         Skyeline Homes · Utah Valley
       </p>
-      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mt-6 max-w-5xl leading-[1.05]">
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mt-4 max-w-5xl leading-[1.05]">
         Timeless homes.<br />Built for the life you're building.
       </h1>
-      <div class="mt-12">
+      <div class="mt-8">
         <a
           href="/contact"
           class="inline-block text-sm uppercase tracking-[0.15em] text-foreground border-b border-gold pb-1 hover:text-gold transition-colors duration-200"
         >
-          [TODO: hero CTA copy] →
+          Begin a conversation →
         </a>
       </div>
     </div>

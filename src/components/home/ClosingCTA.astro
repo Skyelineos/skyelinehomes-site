@@ -8,8 +8,11 @@
  * renders it separately. This section is the homepage's closing CTA block
  * only.
  *
- * Gold appearance #3 of three: the "Start a project" button is gold fill
- * with charcoal text — earned and final.
+ * Gold treatment: per Tyler's "gold is accent only, never main color"
+ * directive, this button is NOT a gold-fill button. It's a charcoal-adjacent
+ * fill (translucent cream over charcoal — bg-on-dark/8%) with gold text and
+ * a thin gold bottom underline. Hover inverts to a gold fill with charcoal
+ * text — hover-only gold fill is allowed because it requires interaction.
  *
  * "Sincerely built." is The Signoff from /BRAND.md. Appears here and only
  * here on the homepage. Small italic closing beat, not a headline.
@@ -40,10 +43,10 @@ import FadeInOnView from '../motion/FadeInOnView.tsx';
       <div class="mt-12">
         <a
           href="/contact"
-          class="inline-flex items-center gap-2 bg-gold text-charcoal px-9 py-4 font-sans text-xs uppercase hover:bg-gold/90 transition-colors duration-200"
+          class="inline-flex items-center gap-2 bg-on-dark/[0.08] text-gold border-b border-gold px-9 py-4 font-sans text-xs uppercase hover:bg-gold hover:text-charcoal transition-colors duration-200"
           style="letter-spacing: var(--tracking-eyebrow)"
         >
-          Start a project
+          Begin a conversation
           <span aria-hidden="true">→</span>
         </a>
       </div>
