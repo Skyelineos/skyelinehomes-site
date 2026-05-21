@@ -8,7 +8,10 @@ import { test, expect, type ConsoleMessage, type Page } from '@playwright/test';
  */
 
 const PAGES: Array<{ path: string; expectText: RegExp | string }> = [
-  { path: '/', expectText: /Timeless homes\. Built for the life you're building\./ },
+  // Hero h1 uses <br /> between the two beats. Playwright's text normalization
+  // collapses the <br /> to ZERO whitespace, so the two beats end up concatenated
+  // as "homes.Built". The pattern allows any whitespace (including none).
+  { path: '/', expectText: /Timeless homes\.\s*Built for the life you're building\./ },
   { path: '/featured-work', expectText: /Featured Work/ },
   { path: '/featured-work/cascade-build', expectText: /Cascade Build/ },
   { path: '/process', expectText: /Process/ },

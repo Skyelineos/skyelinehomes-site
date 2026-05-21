@@ -13,5 +13,14 @@ export default defineConfig({
   integrations: [react(), mdx()],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      // React 19 + Vite pre-bundling can intermittently strip the named
+      // exports on `react-dom/client` (createRoot, hydrateRoot), which
+      // breaks every React island's hydration in dev mode and leaves
+      // Motion components stuck at their initial opacity:0 state.
+      // Forcing these into the pre-bundle list keeps the named exports
+      // intact across restarts.
+      include: ['react', 'react-dom', 'react-dom/client', 'motion/react'],
+    },
   },
 });

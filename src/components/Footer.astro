@@ -3,16 +3,16 @@
  * Footer — bg-charcoal per BRAND.md's "Premium dark section background" rule.
  *
  * Carries:
- *   - The wordmark + The One Line tagline + The Signoff "Sincerely built."
- *     (per BRAND.md: both appear together in the footer)
- *   - Contact info: phone (current GoDaddy site number), email + address
- *     placeholders, social links
- *   - Nav repeat, copyright
+ *   - The wordmark + The Signoff "Sincerely built." (closing beat only —
+ *     The One Line is exclusive to the hero per Tyler's call; it appears
+ *     once on the page, not twice).
+ *   - Contact info: phone, social links. Email + address omitted from
+ *     render until real values land (no [TODO:] strings shown to users).
+ *   - Nav repeat, copyright.
  */
 
 import Wordmark from './Wordmark.astro';
 
-const ONE_LINE = "Timeless homes. Built for the life you're building.";
 const SIGNOFF = 'Sincerely built.';
 const PHONE = '208-403-5905';
 const PHONE_HREF = 'tel:+12084035905';
@@ -50,7 +50,6 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
       <div class="md:col-span-5">
         <Wordmark variant="logo-dark" />
-        <p class="font-display text-2xl mt-8 max-w-md leading-snug">{ONE_LINE}</p>
         <p class="font-sans text-xs uppercase mt-10 text-on-dark/60" style="letter-spacing: var(--tracking-eyebrow)">{SIGNOFF}</p>
       </div>
 
@@ -58,8 +57,8 @@ const year = new Date().getFullYear();
         <p class="font-sans text-xs uppercase text-on-dark/60" style="letter-spacing: var(--tracking-eyebrow)">Contact</p>
         <ul class="mt-4 space-y-3 text-sm">
           <li><a href={PHONE_HREF} class="hover:text-gold transition-colors duration-200">{PHONE}</a></li>
-          <li><span class="text-on-dark/70">[TODO: email]</span></li>
-          <li class="text-on-dark/70">[TODO: address line 1]<br />[TODO: address line 2]</li>
+          {/* Email and address rows intentionally omitted until real values land.
+              See SETUP_NOTES.md "What's stubbed". */}
         </ul>
         <p class="font-sans text-xs uppercase text-on-dark/60 mt-10" style="letter-spacing: var(--tracking-eyebrow)">Follow</p>
         <ul class="mt-4 space-y-3 text-sm">
