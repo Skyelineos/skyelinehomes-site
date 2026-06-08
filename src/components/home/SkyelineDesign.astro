@@ -1,0 +1,84 @@
+---
+/**
+ * Skyeline Design — interior design by Nicole Rhoton.
+ * Background: slate (first-class brand section).
+ *
+ * Repositioned from the old "Also from Skyeline" callout into a section that
+ * does a specific job for this homepage: explain that Skyeline Design helps
+ * clients make confident selections, coordinate finishes, protect the budget,
+ * and reduce decision fatigue. Tone: warm, refined, practical — not
+ * decorative. The point is that design is part of how the build stays calm,
+ * not an aesthetic flourish.
+ *
+ * Two-column on lg. Left: the interior placeholder. Right: copy + CTA.
+ * Reuses the existing Nicole interior placeholder asset and the astro:assets
+ * Image convention from AlsoFromSkyeline.astro.
+ *
+ * Gold appearance #1 of the page's three: the "Skyeline Design" eyebrow.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import SitePhoto from '../SitePhoto.astro';
+
+// Drop the real photo at public/images/nicole-interior.jpg, then set
+// usePlaceholder={false} below. Real photo: a Nicole-designed interior,
+// architectural register — light-flooded, cream walls, white oak floors,
+// brass and matte black hardware. Per BRAND.md: real photography or a
+// considered rendering; AI cleanup of Skyeline's own photo is fine; never
+// stock, never fully AI-generated architecture.
+import nicoleInterior from '../../assets/interior-design/nicole-interior.svg';
+---
+
+<section id="design" class="bg-slate py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-20 items-center">
+      <FadeInOnView client:visible>
+        <SitePhoto
+          name="nicole-interior.jpg"
+          alt="A Skyeline interior coordinated by Nicole Rhoton"
+          ratio="4/3"
+          placeholder={nicoleInterior}
+          usePlaceholder={true}
+        />
+      </FadeInOnView>
+
+      <FadeInOnView client:visible>
+        <p
+          class="font-sans text-xs uppercase text-gold"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Skyeline Design
+        </p>
+        <h2
+          class="font-display mt-6 leading-[1.1]"
+          style="font-size: clamp(1.875rem, 3.75vw, 2.75rem)"
+        >
+          The selections, made calmer.
+        </h2>
+        <div class="mt-8 max-w-lg space-y-5 text-on-dark/90 leading-relaxed">
+          <p>
+            A custom home asks for hundreds of decisions — flooring, tile,
+            hardware, lighting, paint, plumbing. Made alone and out of order,
+            they’re where most of a build’s stress lives. Skyeline Design exists
+            to take that weight off you.
+          </p>
+          <p>
+            Nicole Rhoton, Skyeline’s in-house designer, coordinates finishes so
+            they work together rather than fighting each other, brings choices to
+            you with the context you need, and keeps every selection inside the
+            budget you agreed to. Fewer decisions made under pressure. A home
+            that reads as one considered whole.
+          </p>
+        </div>
+        <a
+          href="/interior-design"
+          class="inline-flex items-center gap-2 mt-10 font-sans text-xs uppercase text-on-dark border-b border-on-dark/40 pb-1 hover:border-on-dark transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Explore Skyeline Design
+          <span aria-hidden="true">→</span>
+        </a>
+      </FadeInOnView>
+    </div>
+  </div>
+</section>

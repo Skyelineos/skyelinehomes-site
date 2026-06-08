@@ -293,6 +293,48 @@ Skyeline's photography is light, architectural, and considered.
   Instagram and the Process page, not the Featured Work hero).
 - Wide-angle distortion that makes spaces look bigger than reality.
 
+**AI enhancement vs. AI generation (the line that matters).**
+
+These are two different things, and only one is banned.
+
+- **Allowed — AI enhancement of Skyeline's own assets.** Cleaning up a real
+  Skyeline photo or rendering: color correction, straightening verticals,
+  removing a stray cord or a porta-potty, brightening a dim room, tidying a
+  plan or elevation we produced. The image still depicts a real Skyeline home
+  or a real Skyeline-authored design. This is just editing, and it's fine.
+- **Banned — AI-generated architecture.** Feeding plans or photos to a model
+  and letting it invent rooms, exteriors, materials, or finishes that don't
+  exist — then presenting the result as a Skyeline home. A prospect who tours
+  the finished house and finds it doesn't match the image was, in effect,
+  shown something untrue. That breaks the transparency the entire brand (and
+  SkyelineOS) is built on. Never do this.
+
+The test: *does the image faithfully represent something Skyeline actually
+designed or built?* If yes, AI tools may help present it. If the AI added or
+invented the architecture itself, it's out — no matter how good it looks.
+
+**Approval gate — required for any AI image.**
+
+Before any AI-touched image goes on the site — whether it's an enhancement of
+a real Skyeline asset (allowed in principle) or anything else — it requires
+Tyler's explicit, image-by-image sign-off. There is no blanket pre-approval.
+"Allowed in principle" is not "allowed by default": enhancement is permitted
+*as a category*, but each specific image still has to be approved before it
+ships.
+
+Concrete rules:
+
+- No AI-generated or AI-enhanced image is added to a page, committed to the
+  repo's image folders, or deployed without Tyler approving that exact image
+  first.
+- A prompt to Claude Code is not approval. If a build task would place an AI
+  image, it stops and surfaces the image for Tyler to approve or reject.
+- Placeholders are not AI images and don't need this gate — a labeled empty
+  frame marking where a photo will go is always fine.
+- Fully AI-generated architecture remains banned outright (see above); the
+  approval gate does not create an exception to that. The gate governs the
+  *allowed* category (enhancement); the *banned* category stays banned.
+
 When in doubt: Studio McGee, Pearson Design Group, and Magleby Construction
 are the right reference register. NOT Bates Masi (East Coast modernist —
 wrong region), NOT generic builder portfolio sites.

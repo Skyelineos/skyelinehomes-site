@@ -2,44 +2,62 @@
 /**
  * Home — Skyeline Homes.
  *
- * Thin composition file. The hero (Section 1) is LOCKED — the One Line lands
- * here, scroll-fade via HeroScrollFade, and the CTA stays a placeholder
- * until Tyler writes it. Sections 2–9 live as their own .astro components
- * under src/components/home/.
+ * Repositioned around the client EXPERIENCE: the calmer, clearer, more
+ * transparent custom home experience delivered through SkyelineOS, Skyeline
+ * Design, and direct principal accountability from Tyler. The brand's quality
+ * claim is assumed; this page argues the thing competitors can't copy — how
+ * the year of building actually feels.
  *
- * Magazine rhythm (no two adjacent sections share a background):
- *   1. Hero            — cream (locked)
- *   2. FounderTyler    — cream
- *   3. WhySkyeline     — taupe
- *   4. CostPlus + OS   — slate
- *   5. ByTheNumbers    — charcoal
- *   6. FeaturedWork    — cream
- *   7. Recognition     — taupe
- *   8. AlsoFromSkyeline — slate
- *   9. ClosingCTA      — charcoal
+ * Composition is thin; each section is its own component under
+ * src/components/home/. The hero (Section 1) keeps The One Line as its
+ * headline (LOCKED per /BRAND.md) with the spec's subheadline and two CTAs.
  *
- * The site Footer (rendered by Layout) sits on charcoal too — that's the
- * closing register continuing through the page bottom. Section 9 is NOT
- * the footer; it's the homepage's closing CTA block.
+ * Magazine rhythm — no two adjacent sections share a background
+ * (per /BRAND.md "A Skyeline page should never be flat"):
+ *   1. Hero                  — cream
+ *   2. TheSkyelineExperience — taupe    (six promises)
+ *   3. ExperienceIncludes    — cream    (ten deliverables)
+ *   4. SkyelineOSSection     — charcoal (eight feature cards)
+ *   5. DesignBuild           — cream    (design/build firm positioning)
+ *   6. SkyelineDesign        — slate    (Nicole; gold #1)
+ *   7. ByTheNumbers          — charcoal (9 / 4 / 3 / $15M+)
+ *   8. ProcessOverview       — slate    (seven steps)
+ *   9. FounderTyler          — cream
+ *  10. Recognition           — taupe
+ *  11. FinalCTA              — charcoal (gold #2)
+ *
+ * Gold appears twice total (Design eyebrow, Final CTA button) — within the
+ * "never more than three" budget from /DESIGN-NORTH-STAR.md.
+ *
+ * The site Footer (rendered by Layout) sits on charcoal, continuing the
+ * closing register past Section 10.
  */
 
 import Layout from '../layouts/Layout.astro';
 import HeroScrollFade from '../components/home/HeroScrollFade.tsx';
 
-import FounderTyler from '../components/home/FounderTyler.astro';
-import WhySkyeline from '../components/home/WhySkyeline.astro';
-import CostPlusSkyelineOS from '../components/home/CostPlusSkyelineOS.astro';
+import TheSkyelineExperience from '../components/home/TheSkyelineExperience.astro';
+import ExperienceIncludes from '../components/home/ExperienceIncludes.astro';
+import SkyelineOSSection from '../components/home/SkyelineOSSection.astro';
+import DesignBuild from '../components/home/DesignBuild.astro';
+import SkyelineDesign from '../components/home/SkyelineDesign.astro';
 import ByTheNumbers from '../components/home/ByTheNumbers.astro';
-import FeaturedWork from '../components/home/FeaturedWork.astro';
+import ProcessOverview from '../components/home/ProcessOverview.astro';
+import FounderTyler from '../components/home/FounderTyler.astro';
 import Recognition from '../components/home/Recognition.astro';
-import AlsoFromSkyeline from '../components/home/AlsoFromSkyeline.astro';
-import ClosingCTA from '../components/home/ClosingCTA.astro';
+import FinalCTA from '../components/home/FinalCTA.astro';
+
+const SEO_TITLE = 'Custom Home Builder in Utah Valley';
+const SEO_DESCRIPTION =
+  "Skyeline Homes builds timeless custom homes in Utah Valley — and a calmer, " +
+  "clearer build experience through SkyelineOS, in-house design, and direct " +
+  "accountability from founder Tyler Rhoton. You always know what's happening.";
 ---
 
-<Layout>
-  {/* Section 1 — Hero (LOCKED). The One Line per /BRAND.md. */}
+<Layout title={SEO_TITLE} description={SEO_DESCRIPTION}>
+  {/* Section 1 — Hero. The One Line is LOCKED per /BRAND.md. */}
   <HeroScrollFade
-    className="min-h-[85vh] flex items-center bg-cream"
+    className="min-h-[88vh] flex items-center bg-cream"
     client:load
   >
     <div class="mx-auto max-w-6xl w-full px-6 md:px-12 py-12 md:py-16">
@@ -52,23 +70,39 @@ import ClosingCTA from '../components/home/ClosingCTA.astro';
       <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mt-4 max-w-5xl leading-[1.05]">
         Timeless homes.<br />Built for the life you're building.
       </h1>
-      <div class="mt-8">
+      <p class="mt-8 max-w-xl text-lg md:text-xl text-foreground/80 leading-relaxed">
+        A custom home experience designed to keep you informed, confident, and
+        cared for — from first meeting to move-in.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
         <a
           href="/contact"
-          class="inline-block text-sm uppercase tracking-[0.15em] text-foreground border-b border-gold pb-1 hover:text-gold transition-colors duration-200"
+          class="inline-flex items-center gap-2 bg-charcoal text-on-dark px-9 py-4 font-sans text-xs uppercase hover:bg-foreground/90 transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
         >
-          Begin a conversation →
+          Start the Conversation
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="#experience"
+          class="inline-flex items-center gap-2 font-sans text-xs uppercase text-foreground border-b border-foreground/30 pb-1 hover:border-foreground transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          See the Skyeline Experience
+          <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
   </HeroScrollFade>
 
-  <FounderTyler />
-  <WhySkyeline />
-  <CostPlusSkyelineOS />
+  <TheSkyelineExperience />
+  <ExperienceIncludes />
+  <SkyelineOSSection />
+  <DesignBuild />
+  <SkyelineDesign />
   <ByTheNumbers />
-  <FeaturedWork />
+  <ProcessOverview />
+  <FounderTyler />
   <Recognition />
-  <AlsoFromSkyeline />
-  <ClosingCTA />
+  <FinalCTA />
 </Layout>

@@ -8,12 +8,13 @@
  * remodel-to-build origin leads.
  */
 
-import { Image } from 'astro:assets';
 import FadeInOnView from '../motion/FadeInOnView.tsx';
+import SitePhoto from '../SitePhoto.astro';
 
-// PLACEHOLDER: Tyler portrait, 3:4 vertical, architectural register,
-// on-site or workshop, not posed. Swap this .svg import for the real
-// .jpg once the photo asset lands.
+// Drop the real photo at public/images/tyler-portrait.jpg, then set
+// usePlaceholder={false} below (or just delete the prop — false is default).
+// Until then the SVG placeholder import below stands in. Real photo: 3:4
+// vertical, architectural register, on-site or workshop, not posed.
 import tylerPortrait from '../../assets/brand/tyler-portrait.svg';
 ---
 
@@ -22,17 +23,14 @@ import tylerPortrait from '../../assets/brand/tyler-portrait.svg';
     <FadeInOnView client:visible>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 lg:gap-20 items-start">
         <div class="lg:col-span-5">
-          <!-- PLACEHOLDER: Tyler portrait, 3:4 vertical, architectural register, on-site or workshop, not posed -->
-          <div class="aspect-[3/4] overflow-hidden bg-line max-w-md">
-            <Image
-              src={tylerPortrait}
-              alt="Tyler Rhoton — founder of Skyeline Homes"
-              loading="lazy"
-              widths={[400, 600, 900]}
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              class="w-full h-full object-cover"
-            />
-          </div>
+          <SitePhoto
+            name="tyler-portrait.jpg"
+            alt="Tyler Rhoton — founder of Skyeline Homes"
+            ratio="3/4"
+            class="max-w-md"
+            placeholder={tylerPortrait}
+            usePlaceholder={true}
+          />
         </div>
 
         <div class="lg:col-span-7">

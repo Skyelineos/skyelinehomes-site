@@ -1,0 +1,254 @@
+---
+/**
+ * Design + Build — the dedicated page for Skyeline's design/build positioning.
+ *
+ * Voice register: confident, evidence-based, warm — the same register as the
+ * homepage Design + Build section, expanded. BRAND.md + DESIGN-NORTH-STAR.md
+ * govern all copy.
+ *
+ * The narrative: Skyeline is one accountable firm from blank page to keys —
+ *   1. Design with Nicole (the front of the funnel: mapping what the family
+ *      wants before anything is drawn).
+ *   2. Architecture through a curated network of OUTSIDE partner architects,
+ *      matched per project. Never imply an in-house/staff architect. No
+ *      partner named.
+ *   3. Build by Skyeline — the firm that designed it builds it.
+ *   4. SkyelineOS tracks all of it.
+ *
+ * AI is mentioned SUBTLY, framed as a client benefit (seeing the home early,
+ * iterating faster) — never "AI floorplans" as a headline, never AI-generated
+ * architectural imagery (BRAND.md bans that outright).
+ *
+ * Background rhythm: cream → slate → cream → charcoal (no two adjacent the
+ * same; footer continues charcoal). Gold appears once (closing CTA button).
+ *
+ * Reuses DesignBuildStage.tsx for the four-stage flow.
+ */
+
+import Layout from '../layouts/Layout.astro';
+import FadeInOnView from '../components/motion/FadeInOnView.tsx';
+import SitePhoto from '../components/SitePhoto.astro';
+import DesignBuildFlow from '../components/home/DesignBuildStage.tsx';
+
+const SEO_TITLE = 'Design + Build';
+const SEO_DESCRIPTION =
+  'Skyeline Homes is a design/build firm in Utah Valley — one accountable team ' +
+  'from the first sketch to the last finish. Design with Nicole Rhoton, ' +
+  'architecture through the right partner, and a build that honors the plan.';
+---
+
+<Layout title={SEO_TITLE} description={SEO_DESCRIPTION}>
+  {/* Hero — cream */}
+  <section class="bg-cream pt-32 md:pt-40 pb-24 md:pb-32">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <FadeInOnView client:visible>
+        <p
+          class="font-sans text-xs uppercase text-muted"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Design + Build
+        </p>
+        <h1 class="font-display text-5xl md:text-7xl mt-6 leading-[1.05]">
+          One firm, from the first sketch to the last finish.
+        </h1>
+        <div class="mt-10 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+          <p>
+            A custom home usually travels through separate hands — an interior
+            designer, an architect, a builder — each picking up where the last
+            left off. The gaps between them are where budgets drift, intent gets
+            lost, and the answer to a hard question becomes “that’s not our part.”
+          </p>
+          <p>
+            Skyeline is built the other way. We design the home with you, render
+            it so you can see it before it exists, and build it ourselves. One
+            team holds the whole line — and one platform keeps it visible to you
+            the entire way.
+          </p>
+        </div>
+      </FadeInOnView>
+    </div>
+  </section>
+
+  {/* The four stages — slate */}
+  <section class="bg-slate py-24 md:py-32 lg:py-40 text-on-dark">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <FadeInOnView client:visible>
+        <div class="max-w-2xl">
+          <p
+            class="font-sans text-xs uppercase text-on-dark/70"
+            style="letter-spacing: var(--tracking-eyebrow)"
+          >
+            How it works
+          </p>
+          <h2
+            class="font-display mt-6 leading-[1.1]"
+            style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+          >
+            Four stages. One accountable team.
+          </h2>
+        </div>
+      </FadeInOnView>
+
+      <div class="mt-16 md:mt-20 [&_.border-line]:border-on-dark/25 [&_.text-slate]:text-on-dark/60 [&_.text-foreground]:text-on-dark [&_.text-foreground\/80]:text-on-dark/85 [&_.text-muted]:text-on-dark/60">
+        <DesignBuildFlow client:visible />
+      </div>
+    </div>
+  </section>
+
+  {/* Design with Nicole — cream */}
+  <section class="bg-cream py-24 md:py-32 lg:py-40">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <FadeInOnView client:visible>
+        <p
+          class="font-sans text-xs uppercase text-slate"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          It starts with design
+        </p>
+        <h2
+          class="font-display mt-6 text-foreground leading-[1.1]"
+          style="font-size: clamp(2rem, 4vw, 3rem)"
+        >
+          The plan begins at a table, not a price sheet.
+        </h2>
+        <div class="mt-10 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+          <p>
+            Before a single line is drawn, Nicole Rhoton sits down with you to
+            understand the home you actually need — how your family moves through
+            a day, which rooms carry the most life, what your last house got
+            wrong. That conversation becomes a clear design direction: the
+            program, the feel, the priorities the whole project will be measured
+            against.
+          </p>
+          <p>
+            Leading with design is what makes the rest of the build calm. By the
+            time an architect drafts and our crews frame, the hardest questions —
+            what this home is for, and what matters most in it — are already
+            answered.
+          </p>
+        </div>
+        <a
+          href="/interior-design"
+          class="inline-flex items-center gap-2 mt-10 font-sans text-xs uppercase text-foreground border-b border-foreground/30 pb-1 hover:border-foreground transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          More on Skyeline Design
+          <span aria-hidden="true">→</span>
+        </a>
+      </FadeInOnView>
+    </div>
+  </section>
+
+  {/* Architecture partners + rendering/AI (subtle) — charcoal */}
+  <section class="bg-charcoal py-24 md:py-32 lg:py-40 text-on-dark">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <FadeInOnView client:visible>
+        <p
+          class="font-sans text-xs uppercase text-on-dark/60"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Architecture
+        </p>
+        <h2
+          class="font-display mt-6 leading-[1.1]"
+          style="font-size: clamp(2rem, 4vw, 3rem)"
+        >
+          The right architect for your home — not whoever’s on hand.
+        </h2>
+        <div class="mt-10 max-w-2xl space-y-6 text-on-dark/85 leading-relaxed">
+          <p>
+            We work with a curated group of architects and bring in the one whose
+            strengths fit your project — its site, its scale, and whether it’s a
+            Utah County family home or a mountain home on the Wasatch Back. You
+            get an architect chosen for your home, coordinated by a team that has
+            already mapped what it needs to do.
+          </p>
+          <p>
+            And you get to see it early. We render the design into views you can
+            actually read — and move through, and react to — so the home takes
+            shape on a screen, and in conversation with you, long before it takes
+            shape on the lot. New tools let us turn your feedback into a revised
+            view faster than the old way of waiting weeks for the next drawing,
+            which means more of the deciding happens while changes are still easy
+            and free.
+          </p>
+        </div>
+      </FadeInOnView>
+
+      <!--
+        Rendering-to-result pair. Drop two files into public/images/ to fill:
+          design-build-rendering.jpg  — the rendered design / plan view
+          design-build-result.jpg     — the finished room photographed
+        Per BRAND.md: renderings and AI-enhanced versions of Skyeline's own
+        plans are fine here; fully AI-generated architecture is not; never stock.
+        Until the files exist these show as empty frames — remove this block if
+        you'd rather ship text-only for now.
+      -->
+      <FadeInOnView client:visible>
+        <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <figure>
+            <SitePhoto
+              name="design-build-rendering.jpg"
+              alt="A rendered view of a Skyeline home in design"
+              ratio="4/3"
+              label={true}
+              labelNote="The design, rendered — landscape"
+            />
+            <figcaption
+              class="mt-3 font-sans text-xs uppercase text-on-dark/50"
+              style="letter-spacing: var(--tracking-eyebrow)"
+            >
+              The design, rendered
+            </figcaption>
+          </figure>
+          <figure>
+            <SitePhoto
+              name="design-build-result.jpg"
+              alt="The finished Skyeline room the rendering became"
+              ratio="4/3"
+              label={true}
+              labelNote="The home, built — landscape"
+            />
+            <figcaption
+              class="mt-3 font-sans text-xs uppercase text-on-dark/50"
+              style="letter-spacing: var(--tracking-eyebrow)"
+            >
+              The home, built
+            </figcaption>
+          </figure>
+        </div>
+      </FadeInOnView>
+    </div>
+  </section>
+
+  {/* Closing CTA — cream (footer below is charcoal) */}
+  <section class="bg-cream py-24 md:py-32 lg:py-40">
+    <div class="mx-auto max-w-3xl px-6 md:px-12 text-center">
+      <FadeInOnView client:visible>
+        <h2
+          class="font-display text-foreground leading-[1.05]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.5rem)"
+        >
+          The home is one idea. Let one team carry it.
+        </h2>
+        <p class="mt-8 text-foreground/80 leading-relaxed max-w-xl mx-auto">
+          Design, architecture, and construction under one roof — and one
+          conversation that runs from the first sketch to the day you move in.
+        </p>
+        <div class="mt-12">
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 bg-charcoal text-on-dark px-9 py-4 font-sans text-xs uppercase hover:bg-gold hover:text-charcoal transition-colors duration-200"
+            style="letter-spacing: var(--tracking-eyebrow)"
+          >
+            Start the Conversation
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="mt-12 font-display italic text-sm text-muted">
+          Sincerely built.
+        </p>
+      </FadeInOnView>
+    </div>
+  </section>
+</Layout>

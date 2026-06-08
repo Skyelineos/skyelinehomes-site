@@ -1,0 +1,44 @@
+---
+/**
+ * What the experience includes.
+ * Background: cream (default register).
+ *
+ * The ten concrete deliverables of the Skyeline experience, rendered as a
+ * two-column editorial list with hairline rules — NOT an icon checklist
+ * (which reads regional per DESIGN-NORTH-STAR.md). See IncludedFeature.tsx.
+ *
+ * No gold in this section.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import IncludedFeatureList from './IncludedFeature.tsx';
+---
+
+<section id="included" class="bg-cream py-24 md:py-32 lg:py-40">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="max-w-2xl">
+        <p
+          class="font-sans text-xs uppercase text-slate"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          What the experience includes
+        </p>
+        <h2
+          class="font-display mt-6 text-foreground leading-[1.1]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+        >
+          Everything that comes with building a Skyeline home.
+        </h2>
+        <p class="mt-8 max-w-xl text-foreground/80 leading-relaxed">
+          Not add-ons or upgrades — the standard way every Skyeline project runs,
+          from the first conversation through the year after you move in.
+        </p>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-16 md:mt-20">
+      <IncludedFeatureList client:visible />
+    </div>
+  </div>
+</section>

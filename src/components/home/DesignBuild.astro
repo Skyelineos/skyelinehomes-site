@@ -1,0 +1,64 @@
+---
+/**
+ * Design + Build — the firm positioning, homepage section.
+ * Background: cream (sits between charcoal SkyelineOS and slate Skyeline
+ * Design in the page rhythm — charcoal → cream → slate, no collision).
+ *
+ * Skyeline is one accountable firm from blank page to keys: design with
+ * Nicole, architecture through the right partner, build by Skyeline, tracked
+ * in SkyelineOS. Four stages via DesignBuildStage.tsx. Links to the dedicated
+ * /design-build page.
+ *
+ * Copy constraints (see DesignBuildStage.tsx header): architect is an outside
+ * partner network (never in-house), AI mentioned only subtly as a client
+ * benefit. No gold in this section.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import DesignBuildFlow from './DesignBuildStage.tsx';
+---
+
+<section id="design-build" class="bg-cream py-24 md:py-32 lg:py-40">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="max-w-2xl">
+        <p
+          class="font-sans text-xs uppercase text-slate"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Design + Build
+        </p>
+        <h2
+          class="font-display mt-6 text-foreground leading-[1.1]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+        >
+          One firm, from the first sketch to the last finish.
+        </h2>
+        <p class="mt-8 max-w-xl text-foreground/85 leading-relaxed">
+          Most custom homes pass through a chain of separate hands — a designer,
+          an architect, a contractor — each starting where the last left off, and
+          each able to point at the others when something slips. Skyeline holds
+          the whole line. We design the home with you, render it before it’s
+          built, and build it ourselves.
+        </p>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-16 md:mt-20">
+      <DesignBuildFlow client:visible />
+    </div>
+
+    <FadeInOnView client:visible>
+      <div class="mt-14 md:mt-16">
+        <a
+          href="/design-build"
+          class="inline-flex items-center gap-2 font-sans text-xs uppercase text-foreground border-b border-foreground/30 pb-1 hover:border-foreground transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          How design and build work together
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </FadeInOnView>
+  </div>
+</section>

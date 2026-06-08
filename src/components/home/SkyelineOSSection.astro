@@ -1,0 +1,56 @@
+---
+/**
+ * SkyelineOS — the proprietary client platform, full-width feature section.
+ * Background: charcoal (premium dark register, per BRAND.md).
+ *
+ * Core message: "Our clients don’t have to wonder what’s next."
+ * Eight feature cards via SkyelineOSFeatureCard.tsx.
+ *
+ * This is the platform's dedicated moment. The older cost-plus slate section
+ * referenced SkyelineOS in passing through a 6-tile grid; this section gives
+ * it its own full treatment and is the canonical SkyelineOS block on the page.
+ *
+ * No gold in this section — size, contrast, and restraint carry it.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import SkyelineOSFeatureGrid from './SkyelineOSFeatureCard.tsx';
+---
+
+<section id="skyelineos" class="bg-charcoal py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <FadeInOnView client:visible>
+      <div class="max-w-3xl">
+        <p
+          class="font-sans text-xs uppercase text-on-dark/60"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          SkyelineOS · Our client platform
+        </p>
+        <h2
+          class="font-display mt-6 leading-[1.05]"
+          style="font-size: clamp(2.5rem, 5vw, 4rem)"
+        >
+          Our clients don’t have to wonder what’s next.
+        </h2>
+        <div class="mt-8 max-w-xl space-y-5 text-on-dark/85 leading-relaxed">
+          <p>
+            SkyelineOS is the platform we built — and the reason no other Utah
+            Valley builder runs the way we do. Your entire build lives inside it:
+            the budget, the schedule, the selections, the photos, the decisions
+            waiting on you. The same view we work from is the view you log into.
+          </p>
+          <p>
+            It exists because Tyler watched too many homeowners get blindsided by
+            costs and schedules during their builds. No Skyeline client should
+            ever feel that way.
+          </p>
+        </div>
+      </div>
+    </FadeInOnView>
+
+    <div class="mt-16 md:mt-20">
+      <SkyelineOSFeatureGrid client:visible />
+    </div>
+  </div>
+</section>
