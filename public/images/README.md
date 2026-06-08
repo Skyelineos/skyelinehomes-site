@@ -30,9 +30,11 @@ Lowercase, hyphens, no spaces. Be descriptive:
 
 ## Brand rules (from BRAND.md — read before adding images)
 
-- Real Skyeline photography or considered renderings only.
-- AI *enhancement / cleanup* of Skyeline's own photos and plans is allowed
-  (color, straightening, removing clutter). See BRAND.md "Photography style".
-- Fully AI-*generated* architecture (rooms/exteriors invented by a model) is
-  NOT allowed — it breaks the trust register the whole brand rests on.
+- Prefer real Skyeline photography and considered renderings.
+- AI imagery (whether enhancement of Skyeline's own assets or fully generated)
+  is allowed, but every AI-touched image requires Tyler's explicit per-image
+  approval before it lands in this folder or ships. See BRAND.md "Photography
+  style" — "AI imagery — allowed, but per-image approval required."
+- Real Skyeline people (Tyler, Nicole, team) need real photographs, not AI
+  portraits — the alt text names them, so AI here would misrepresent.
 - Never stock photography.
