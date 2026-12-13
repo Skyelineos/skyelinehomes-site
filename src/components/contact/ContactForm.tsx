@@ -5,9 +5,9 @@
  * will wire /api/lead through Firebase Hosting rewrites to a Cloud
  * Function that authenticates and forwards into SkyelineOS.
  *
- * Until then: the submit handler attempts the POST and falls through to
- * a visible success state on any 404 / network error, with a console
- * warning. This is intentional — see /SETUP_NOTES.md.
+ * Until then: the submit handler attempts the POST and, on any failure,
+ * shows an honest error state with phone/email fallback. It must never
+ * claim success for a lead that was not delivered.
  *
  * Voice register per /BRAND.md Page Voice Cheat Sheet: "Direct, calming.
  * Reduce anxiety." Field labels are spare; helper copy stays minimal.
@@ -62,14 +62,11 @@ export default function ContactForm() {
         form.reset();
         return;
       }
-      // Endpoint not wired yet — see SETUP_NOTES.md
-      console.warn(`[stub] /api/lead returned ${response.status}; showing success state.`);
-      setStatus('success');
-      form.reset();
+      console.warn(`/api/lead returned ${response.status}; showing error state.`);
+      setStatus('error');
     } catch (err) {
-      console.warn('[stub] /api/lead network error; showing success state.', err);
-      setStatus('success');
-      form.reset();
+      console.warn('/api/lead network error; showing error state.', err);
+      setStatus('error');
     }
   }
 
@@ -151,7 +148,16 @@ export default function ContactForm() {
           {status === 'submitting' ? 'Sending…' : 'Send inquiry'}
         </button>
         {status === 'error' && (
-          <p className="mt-4 text-sm text-destructive">Something went wrong. Please try again or call {`208-403-5905`}.</p>
+          <div className="mt-6 border border-line bg-surface p-6" role="alert">
+            <p className="font-display text-xl">Your message didn't go through.</p>
+            <p className="mt-2 text-muted">
+              The form isn't connected yet, so nothing was sent. Call us at{' '}
+              <a href="tel:+12084035905" className="text-foreground border-b border-gold">208-403-5905</a>{' '}
+              or email{' '}
+              <a href="mailto:tyler@skyelinehomes.com" className="text-foreground border-b border-gold">tyler@skyelinehomes.com</a>{' '}
+              and we'll respond within one business day.
+            </p>
+          </div>
         )}
       </div>
     </form>

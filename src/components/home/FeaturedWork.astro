@@ -5,7 +5,6 @@
  *
  * Source of truth: the projects Content Collection. This component pulls
  * the first two `featured: true` entries (sorted by `order`) and appends
- * one hardcoded TBD slot while the third project is still unnamed. The
  * watercolor / photo treatment is driven by each entry's `imageRendering`
  * field — no hardcoded mapping per-slug.
  *
@@ -15,7 +14,6 @@
 import { getCollection } from 'astro:content';
 import FadeInOnView from '../motion/FadeInOnView.tsx';
 import FeaturedWorkGrid, { type CardData } from './FeaturedWorkGrid.tsx';
-import tbdThirdCover from '../../assets/projects/tbd-third/card.svg';
 
 const featuredProjects = (await getCollection('projects'))
   .filter((p) => p.data.featured)
@@ -35,21 +33,8 @@ const ccCards: CardData[] = featuredProjects.map((p) => ({
   rendering: p.data.imageRendering,
 }));
 
-// PLACEHOLDER: third card stays hardcoded until the project is named.
-const tbdCard: CardData = {
-  href: '/featured-work/tbd',
-  image: {
-    src: tbdThirdCover.src,
-    width: tbdThirdCover.width,
-    height: tbdThirdCover.height,
-  },
-  market: 'Utah County',
-  title: 'Project name TBD',
-  descriptor: 'Parade of Homes 2025. Spanish Fork.',
-  rendering: 'photo',
-};
-
-const cards: CardData[] = [...ccCards, tbdCard];
+// Third card returns when the project is named and photographed (TODO: Tyler).
+const cards: CardData[] = ccCards;
 ---
 
 <section class="bg-cream py-24 md:py-32 lg:py-40">

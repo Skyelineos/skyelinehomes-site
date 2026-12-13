@@ -11,7 +11,7 @@ const PAGES: Array<{ path: string; expectText: RegExp | string }> = [
   // Hero h1 uses <br /> between the two beats. Playwright's text normalization
   // collapses the <br /> to ZERO whitespace, so the two beats end up concatenated
   // as "homes.Built". The pattern allows any whitespace (including none).
-  { path: '/', expectText: /Timeless homes\.\s*Built for the life you're building\./ },
+  { path: '/', expectText: /Timeless homes\.\s*Built for the life you're Living\./ },
   { path: '/featured-work', expectText: /Featured Work/ },
   { path: '/featured-work/cascade-build', expectText: /Cascade Build/ },
   { path: '/process', expectText: /Process/ },
@@ -33,7 +33,7 @@ function isIgnorableConsoleMessage(msg: ConsoleMessage): boolean {
   // Both the React console.warn AND the browser's "Failed to load resource"
   // console.error are filtered. Drop these allowlist entries once /api/lead
   // is wired through Firebase Hosting rewrites.
-  if (text.includes('[stub] /api/lead')) return true;
+  if (text.includes('/api/lead')) return true;
   if (url.includes('/api/lead')) return true;
   // Browser autofill warnings (Chromium-only, not actionable).
   if (text.includes('autocomplete attribute')) return true;
@@ -85,8 +85,9 @@ test('contact form renders all fields and submits without crashing', async ({ pa
   await page.fill('#message', 'Smoke test message.');
   await page.click('button[type="submit"]');
 
-  // /api/lead is stubbed — the form's fallback shows the success state.
-  await expect(page.getByText('Thank you.')).toBeVisible({ timeout: 5_000 });
+  // /api/lead is not wired yet — the form must show an honest error state
+  // with phone/email fallback, never a false success.
+  await expect(page.getByText("Your message didn't go through.")).toBeVisible({ timeout: 5_000 });
   expect(watcher.errors).toEqual([]);
 });
 
