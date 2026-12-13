@@ -63,8 +63,8 @@ export const INCLUDED: IncludedItem[] = [
     note: 'Your selections and change orders never leave his desk.',
   },
   {
-    label: 'Warranty and post-move-in support',
-    note: 'The relationship continues past the day you get the keys.',
+    label: 'One-year builder warranty',
+    note: 'Standard builder warranty for one year from certificate of occupancy. The relationship continues past the day you get the keys.',
   },
 ];
 

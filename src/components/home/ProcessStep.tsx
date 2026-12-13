@@ -70,7 +70,7 @@ export const STEPS: Step[] = [
     index: '07',
     title: 'Move-in and care',
     description:
-      'We hand over an organized record of the home, then stay on through warranty and the season of settling in. The relationship doesn’t end at the keys.',
+      'We hand over an organized record of the home, then stay on through the one-year builder warranty, which runs from certificate of occupancy. The relationship doesn’t end at the keys.',
   },
 ];
 
