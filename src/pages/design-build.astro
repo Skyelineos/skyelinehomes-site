@@ -27,7 +27,6 @@
 
 import Layout from '../layouts/Layout.astro';
 import FadeInOnView from '../components/motion/FadeInOnView.tsx';
-import SitePhoto from '../components/SitePhoto.astro';
 import DesignBuildFlow from '../components/home/DesignBuildStage.tsx';
 
 const SEO_TITLE = 'Design + Build';
@@ -128,7 +127,7 @@ const SEO_DESCRIPTION =
           </p>
         </div>
         <a
-          href="/interior-design"
+          href="/contact"
           class="inline-flex items-center gap-2 mt-10 font-sans text-xs uppercase text-foreground border-b border-foreground/30 pb-1 hover:border-foreground transition-colors duration-200"
           style="letter-spacing: var(--tracking-eyebrow)"
         >
@@ -175,49 +174,7 @@ const SEO_DESCRIPTION =
         </div>
       </FadeInOnView>
 
-      <!--
-        Rendering-to-result pair. Drop two files into public/images/ to fill:
-          design-build-rendering.jpg  — the rendered design / plan view
-          design-build-result.jpg     — the finished room photographed
-        Per BRAND.md: AI imagery (enhancement or generated) requires Tyler's
-        per-image approval before it lands here; never stock.
-        Until the files exist these show as empty frames — remove this block if
-        you'd rather ship text-only for now.
-      -->
-      <FadeInOnView client:visible>
-        <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          <figure>
-            <SitePhoto
-              name="design-build-rendering.jpg"
-              alt="A rendered view of a Skyeline home in design"
-              ratio="4/3"
-              label={true}
-              labelNote="The design, rendered — landscape"
-            />
-            <figcaption
-              class="mt-3 font-sans text-xs uppercase text-on-dark/50"
-              style="letter-spacing: var(--tracking-eyebrow)"
-            >
-              The design, rendered
-            </figcaption>
-          </figure>
-          <figure>
-            <SitePhoto
-              name="design-build-result.jpg"
-              alt="The finished Skyeline room the rendering became"
-              ratio="4/3"
-              label={true}
-              labelNote="The home, built — landscape"
-            />
-            <figcaption
-              class="mt-3 font-sans text-xs uppercase text-on-dark/50"
-              style="letter-spacing: var(--tracking-eyebrow)"
-            >
-              The home, built
-            </figcaption>
-          </figure>
-        </div>
-      </FadeInOnView>
+      <!-- TODO: rendering-to-result photo pair returns when real images exist (Tyler per-image approval). -->
     </div>
   </section>
 
