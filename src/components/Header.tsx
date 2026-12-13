@@ -24,6 +24,7 @@ import { useEffect, useState } from 'react';
 import logoTransparent from '../assets/brand/logo-transparent.png';
 
 const NAV = [
+  { label: 'Design + Build', href: '/design-build' },
   { label: 'Featured Work', href: '/featured-work' },
   { label: 'Process', href: '/process' },
   { label: 'About', href: '/about' },

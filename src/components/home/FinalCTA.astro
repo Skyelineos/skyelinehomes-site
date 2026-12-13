@@ -1,0 +1,68 @@
+---
+/**
+ * Final CTA — the homepage closing block.
+ * Background: charcoal (premium dark register).
+ *
+ * Headline per spec: "Build with clarity from the first conversation."
+ * CTA per spec: "Start the Conversation".
+ *
+ * NOT the site footer (Layout renders Footer.astro separately). This is the
+ * homepage's closing CTA only.
+ *
+ * Gold treatment matches the original ClosingCTA.astro: a charcoal-adjacent
+ * translucent fill with gold text and a thin gold underline; hover inverts to
+ * a gold fill with charcoal text. Hover-only gold fill is allowed because it
+ * requires interaction. This is gold appearance #3 (and final) on the page.
+ *
+ * "Sincerely built." is The Signoff from /BRAND.md — small italic closing
+ * beat, appears here and only here on the homepage.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+---
+
+<section class="bg-charcoal py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-3xl px-6 md:px-12 text-center">
+    <FadeInOnView client:visible>
+      <p
+        class="font-sans text-xs uppercase text-on-dark/60"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        Start
+      </p>
+      <h2
+        class="font-display mt-6 leading-[1.05]"
+        style="font-size: clamp(2.5rem, 5vw, 4.5rem)"
+      >
+        Build with clarity from the first conversation.
+      </h2>
+      <p class="mt-8 text-on-dark/70 leading-relaxed max-w-xl mx-auto">
+        Custom homes take time, and the best ones start early. When you’re ready,
+        the conversation begins — at your pace, with no pressure to commit.
+      </p>
+
+      <div class="mt-12">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 bg-on-dark/[0.08] text-gold border-b border-gold px-9 py-4 font-sans text-xs uppercase hover:bg-gold hover:text-charcoal transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          Start the Conversation
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- PLACEHOLDER: phone (208 area code) and email — confirm with Tyler -->
+      <p
+        class="mt-12 font-sans text-xs uppercase text-on-dark/60"
+        style="letter-spacing: var(--tracking-eyebrow)"
+      >
+        We respond within one business day.
+      </p>
+
+      <p class="mt-10 font-display italic text-sm text-on-dark/50">
+        Sincerely built.
+      </p>
+    </FadeInOnView>
+  </div>
+</section>

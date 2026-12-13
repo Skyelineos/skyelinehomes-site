@@ -1,0 +1,56 @@
+---
+/**
+ * Process — the calm, linear sequence from first conversation to move-in.
+ * Background: taupe (first-class brand section).
+ *
+ * Seven steps via ProcessStep.tsx. The homepage's condensed process moment;
+ * the full evidence-based cost-plus explanation lives on /process per the
+ * BRAND.md page cheat sheet, and this section links there.
+ *
+ * Background: slate. ProcessStep's dark-surface colors (text-on-dark cream)
+ * are tuned for this register. In the page rhythm, the charcoal "By the
+ * Numbers" section sits between this slate section and the earlier slate
+ * Skyeline Design section, so no two slate sections ever touch. No gold here.
+ */
+
+import FadeInOnView from '../motion/FadeInOnView.tsx';
+import ProcessStepList from './ProcessStep.tsx';
+---
+
+<section id="process" class="bg-slate py-24 md:py-32 lg:py-40 text-on-dark">
+  <div class="mx-auto max-w-6xl px-6 md:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 lg:gap-20 items-start">
+      <FadeInOnView className="lg:col-span-4" client:visible>
+        <p
+          class="font-sans text-xs uppercase text-on-dark/70"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          The Process
+        </p>
+        <h2
+          class="font-display mt-6 leading-[1.1]"
+          style="font-size: clamp(2.25rem, 4.5vw, 3.25rem)"
+        >
+          Seven steps, in order, with nothing skipped.
+        </h2>
+        <p class="mt-8 max-w-sm text-on-dark/85 leading-relaxed">
+          The calm you feel during a build is the result of work done before it
+          starts. Here is how a Skyeline home moves from a first conversation to
+          the day you move in.
+        </p>
+        <a
+          href="/process"
+          class="inline-flex items-center gap-2 mt-10 font-sans text-xs uppercase text-on-dark border-b border-on-dark/40 pb-1 hover:border-on-dark transition-colors duration-200"
+          style="letter-spacing: var(--tracking-eyebrow)"
+        >
+          See the process in full
+          <span aria-hidden="true">→</span>
+        </a>
+      </FadeInOnView>
+
+      <div class="lg:col-span-8">
+        <ProcessStepList client:visible />
+      </div>
+    </div>
+  </div>
+</section>

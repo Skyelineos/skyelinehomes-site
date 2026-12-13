@@ -288,10 +288,35 @@ Skyeline's photography is light, architectural, and considered.
 
 - Posed family lifestyle photography (not what Skyeline sells).
 - Stock photography of any kind.
-- AI-generated architectural images. Ever.
 - Construction process photos as primary marketing (those belong on
   Instagram and the Process page, not the Featured Work hero).
 - Wide-angle distortion that makes spaces look bigger than reality.
+
+**AI imagery — allowed, but per-image approval required.**
+
+AI tools may be used in Skyeline's marketing, whether to enhance Skyeline's
+own assets (cleanup, color correction, removing clutter) or to generate
+imagery from scratch. There is no categorical ban on either category — but
+every AI-touched image requires Tyler's explicit, image-by-image sign-off
+before it's added to a page, committed to `public/images/`, or deployed.
+
+The test Tyler applies at the gate: *could a prospect who later toured the
+home or met the person feel they'd been shown something untrue?* If yes, the
+image doesn't ship — no matter how good it looks. Transparency is the
+foundation the brand (and SkyelineOS) is built on, and the approval gate
+exists to protect it.
+
+Concrete rules:
+
+- No AI-generated or AI-enhanced image is added to a page, committed to the
+  repo's image folders, or deployed without Tyler approving that exact image
+  first. There is no blanket pre-approval.
+- A prompt to Claude Code is not approval. If a build task would place an AI
+  image, it stops and surfaces the image for Tyler to approve or reject.
+- Placeholders are not AI images and don't need this gate — a labeled empty
+  frame marking where a photo will go is always fine.
+- Photoreal AI portraits of real Skyeline people (Tyler, Nicole, team) are
+  out of scope for the gate — those slots need real photographs.
 
 When in doubt: Studio McGee, Pearson Design Group, and Magleby Construction
 are the right reference register. NOT Bates Masi (East Coast modernist —
