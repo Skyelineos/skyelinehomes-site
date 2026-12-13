@@ -25,10 +25,10 @@ const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric'
       <h1 class="font-display text-5xl md:text-7xl mt-6">Journal</h1>
 
       {posts.length === 0 ? (
-        <p class="mt-10 text-muted max-w-2xl">
-          [TODO: copy] Posts render here once entries land in
-          src/content/posts/. Schema in src/content.config.ts; .md or .mdx
-          supported.
+        <p class="mt-10 text-foreground/85 leading-relaxed max-w-2xl">
+          Notes on what to look for in a builder, what custom homes actually
+          cost, and the details that separate a home that lasts from one
+          that photographs well. First entries coming soon.
         </p>
       ) : (
         <ul class="mt-16 space-y-12">

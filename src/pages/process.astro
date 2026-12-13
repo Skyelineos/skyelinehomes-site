@@ -2,28 +2,133 @@
 /**
  * Process — voice register per BRAND.md: "Detailed, evidence-based. Show the
  * rigor behind the calm exterior."
+ *
+ * Copy written Dec 13, 2026. Explains the cost-plus model and what the
+ * builder's fee covers without publishing a percentage — Tyler decides
+ * whether the number itself goes public. No warranty terms, timelines, or
+ * counts beyond BRAND.md are asserted.
  */
 import Layout from '../layouts/Layout.astro';
+
+const eyebrow = 'font-sans text-xs uppercase text-muted';
+const eyebrowStyle = 'letter-spacing: var(--tracking-eyebrow)';
+
+const steps = [
+  {
+    n: '01',
+    title: 'Conversation',
+    body: 'We start with how your family actually lives — the rooms you gather in, the mornings you rush through, the land you are building on. Budget is part of this first conversation, not a surprise saved for later. If we are not the right builder for your project, we will tell you plainly.',
+  },
+  {
+    n: '02',
+    title: 'Design & selections',
+    body: 'Design and selections happen before construction, in the open. Every finish, fixture, and material is chosen, priced, and recorded in SkyelineOS while there is still time to change your mind cheaply. An approval is never treated as a blank check — cost is confirmed before anything is ordered.',
+  },
+  {
+    n: '03',
+    title: 'Pre-construction',
+    body: 'Plans are priced line by line against real bids from the trades who will do the work. You see the budget we see: what each part of the home costs, what is still an allowance, and where the risk sits. Nothing moves to construction on a guess.',
+  },
+  {
+    n: '04',
+    title: 'Construction',
+    body: 'The build runs on a schedule you can open any time, with photos from the field and every invoice attached to the line it belongs to. Draws are tied to work actually in place. When something changes — and on a custom home, something always does — the change is priced and approved in writing before the work happens, not explained after.',
+  },
+  {
+    n: '05',
+    title: 'Close-out',
+    body: 'We walk the home with you room by room, document every remaining item, and hand over the records of how your home was built — selections, warranties from manufacturers and trades, and the full cost history. The file does not disappear when the keys change hands.',
+  },
+];
 ---
 
 <Layout
   title="Process"
-  description="How Skyeline builds — the steps, the people, the proprietary platform."
+  description="How Skyeline builds — cost-plus transparency, selections before construction, and SkyelineOS visibility from first sketch to close-out."
 >
   <section class="bg-cream pt-32 md:pt-40 pb-24">
     <div class="mx-auto max-w-4xl px-6 md:px-12">
-      <p
-        class="font-sans text-xs uppercase text-muted"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        How we build
-      </p>
+      <p class={eyebrow} style={eyebrowStyle}>How we build</p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">Process</h1>
-      <p class="mt-10 text-muted max-w-2xl">
-        [TODO: copy] Detailed, evidence-based walk-through of the Skyeline
-        build process — design, pre-construction, construction, close-out —
-        and the SkyelineOS platform that runs across all of them.
+      <p class="mt-10 max-w-2xl text-foreground/85 leading-relaxed">
+        A custom home is hundreds of decisions and thousands of dollars moving
+        at once. Our process exists so none of it moves in the dark. Five
+        stages, one platform, and the same numbers on your screen as on ours.
       </p>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <ol class="divide-y divide-line border-y border-line">
+        {steps.map((step) => (
+          <li class="py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+            <p class="md:col-span-2 font-sans text-xs uppercase text-muted" style={eyebrowStyle}>
+              {step.n}
+            </p>
+            <div class="md:col-span-10">
+              <h2 class="font-display text-2xl md:text-3xl">{step.title}</h2>
+              <p class="mt-4 max-w-2xl text-foreground/85 leading-relaxed">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-slate py-24 text-on-dark">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p class="font-sans text-xs uppercase text-on-dark/60" style={eyebrowStyle}>
+        What you pay for
+      </p>
+      <h2 class="font-display text-3xl md:text-5xl mt-6 leading-tight">
+        Cost-plus, in the open.
+      </h2>
+      <div class="mt-10 max-w-2xl space-y-6 text-on-dark/85 leading-relaxed">
+        <p>
+          We build cost-plus. You pay the actual cost of building your home —
+          trade bids, materials, permits — plus a single builder's fee agreed
+          in writing before we start. There is no hidden margin buried in line
+          items, and no incentive for us to quietly downgrade a material to
+          protect a fixed price.
+        </p>
+        <p>
+          The fee pays for the work that makes a custom home come together:
+          pricing and coordinating dozens of trades, sequencing the schedule,
+          checking the details most people never see, carrying the insurance
+          and licensing, and standing behind the result. It also pays for
+          SkyelineOS — the platform where your budget, selections, schedule,
+          and field photos live, visible to you in real time.
+        </p>
+        <p>
+          Every invoice that touches your home is recorded against the budget
+          line it belongs to. If a cost comes in under, you keep the
+          difference. If a choice costs more, you see it before you approve
+          it. That is the whole model: our fee is fixed and known, and
+          everything else is your money, spent in front of you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p class={eyebrow} style={eyebrowStyle}>Start</p>
+      <h2 class="font-display text-3xl md:text-5xl mt-6 leading-tight">
+        Building something? Let's talk.
+      </h2>
+      <p class="mt-8 max-w-xl text-foreground/85 leading-relaxed">
+        The earlier the conversation starts, the more it shapes — the lot, the
+        plan, the budget, all of it. We respond within one business day.
+      </p>
+      <div class="mt-10">
+        <a
+          href="/contact"
+          class="inline-block text-sm uppercase tracking-[0.15em] text-foreground border-b border-gold pb-1 hover:text-gold transition-colors duration-200"
+        >
+          Begin a conversation →
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

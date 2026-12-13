@@ -10,7 +10,7 @@ best practices, or AI defaults.
 
 ## The One Line
 
-> **Timeless homes. Built for the life you're building.**
+> **Timeless homes. Built for the life you're Living.**
 
 This is the brand. Eight words, two beats, two ideas: a quality claim about
 the homes (timeless, not trendy) and an emotional claim about the client
@@ -35,7 +35,7 @@ way "Sincerely, Tyler" closes a personal letter: it lands a feeling
 without doing the headline's job.
 
 Never use it as the primary brand line. Never replace "Timeless homes.
-Built for the life you're building" with it. The two work together; they
+Built for the life you're Living" with it. The two work together; they
 don't substitute. The One Line tells prospects what Skyeline *makes*. The
 Signoff tells them how Skyeline *operates*.
 
@@ -372,4 +372,4 @@ from now.
 
 ---
 
-*Last updated: May 17, 2026. Maintained by Tyler Rhoton.*
+*Last updated: Dec 13, 2026 (One Line wording changed by Tyler: "building" → "Living"). Maintained by Tyler Rhoton.*

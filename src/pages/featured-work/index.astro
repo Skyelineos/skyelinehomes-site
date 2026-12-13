@@ -30,9 +30,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         Skyeline Homes
       </p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">Featured Work</h1>
-      <p class="mt-8 text-muted max-w-2xl">
-        [TODO: copy] Magazine-style intro paragraph — calibrated against BRAND.md
-        index voice register.
+      <p class="mt-8 text-foreground/85 leading-relaxed max-w-2xl">
+        A selection of recent Skyeline homes — Utah Valley family residences
+        and Wasatch Back mountain builds. Each one started the same way:
+        a family, a piece of land, and a plan built around how they live.
       </p>
     </div>
   </section>
@@ -67,7 +68,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         ))}
       </ul>
       {projects.length === 0 && (
-        <p class="text-muted">[TODO: copy] No projects yet.</p>
+        <p class="text-muted">New work is added as homes complete.</p>
       )}
     </div>
   </section>

@@ -81,7 +81,8 @@ export default function ContactForm() {
         </p>
         <p className="font-display text-3xl mt-4">Thank you.</p>
         <p className="mt-4 text-muted max-w-md">
-          We respond within one business day. [TODO: copy — calibrate against BRAND.md, contact-page voice register: direct, calming.]
+          We respond within one business day. If your project is time-sensitive,
+          call us at 208-403-5905.
         </p>
         <button
           type="button"

@@ -13,7 +13,7 @@ sqFt: 5400               # [TODO: confirm with Tyler]
 yearCompleted: 2024
 architecturalStyle: "Family residence"
 market: "Utah County"
-briefDescription: "[TODO: copy] Family residence in Mapleton — narrative pending."
+briefDescription: "A family residence in Mapleton, built for long-term roots in Utah Valley — timeless materials, a plan organized around daily family rhythm, and details chosen to age well."
 
 heroImage: "../../assets/projects/maple-manor/card.svg"
 imageRendering: "watercolor"
@@ -25,6 +25,10 @@ featured: true
 order: 2
 ---
 
-[TODO: copy] Long-form Maple Manor narrative goes here. Per BRAND.md's Page
-Voice Cheat Sheet, Project Detail pages should be **narrative, specific** —
-the build story with numbers, decisions, and materials.
+A family residence in Mapleton, built for the long term. Like every
+Skyeline home, it was planned around how the family actually lives —
+gathering spaces that hold everyone, quiet rooms that stay quiet, and
+materials selected to age gracefully rather than chase a trend cycle.
+
+Full project photography and build details are being prepared for this
+page.

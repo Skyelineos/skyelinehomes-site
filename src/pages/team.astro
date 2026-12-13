@@ -20,10 +20,21 @@ const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.
       </p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">Team</h1>
       {team.length === 0 ? (
-        <p class="mt-10 text-muted max-w-2xl">
-          [TODO: copy] Team bios render here once entries land in
-          src/content/team/. Schema is in src/content.config.ts.
-        </p>
+        <div class="mt-10 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+          <p>
+            Skyeline is led by Tyler Rhoton, who founded the company after
+            five years remodeling other builders' homes and has personally
+            performed every trade that goes into a Skyeline build. Design is
+            led by Nicole Rhoton, whose eye shapes the interiors clients
+            live in every day.
+          </p>
+          <p>
+            Project managers run daily logistics across our active builds,
+            and a trusted bench of trade partners — framers, electricians,
+            finish carpenters, tile setters — does the work itself. One
+            principal stays accountable for every project, start to finish.
+          </p>
+        </div>
       ) : (
         <ul class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
           {team.map((member) => (

@@ -3,7 +3,8 @@
  * Contact — voice register per BRAND.md: "Direct, calming. Reduce anxiety.
  * 'We respond within one business day.'"
  *
- * The form is a React island. /api/lead is stubbed (see ContactForm.tsx).
+ * The form is a React island. /api/lead is stubbed (see ContactForm.tsx) —
+ * wiring it is a launch blocker; see SETUP_NOTES.md.
  */
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/contact/ContactForm.tsx';
@@ -11,7 +12,7 @@ import ContactForm from '../components/contact/ContactForm.tsx';
 
 <Layout
   title="Contact"
-  description="Begin a conversation with Skyeline Homes."
+  description="Begin a conversation with Skyeline Homes — custom homes in Utah Valley and the Wasatch Back. We respond within one business day."
 >
   <section class="bg-cream pt-32 md:pt-40 pb-24">
     <div class="mx-auto max-w-3xl px-6 md:px-12">
@@ -22,10 +23,15 @@ import ContactForm from '../components/contact/ContactForm.tsx';
         Begin
       </p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">Contact</h1>
-      <p class="mt-8 text-muted max-w-xl">
-        [TODO: copy] Calibrate to BRAND.md contact voice — direct, calming.
-        Include the one-business-day promise.
-      </p>
+      <div class="mt-8 max-w-xl space-y-4 text-foreground/85 leading-relaxed">
+        <p>
+          Tell us about the home, the land, and the timing — as much or as
+          little as you know today. You do not need plans, a lot, or a final
+          budget to start the conversation. Most of our clients began with a
+          rough idea and a lot of questions.
+        </p>
+        <p>We respond within one business day.</p>
+      </div>
 
       <div class="mt-16">
         <ContactForm client:load />
@@ -34,6 +40,8 @@ import ContactForm from '../components/contact/ContactForm.tsx';
       <p class="mt-16 text-sm text-muted">
         Prefer the phone?{' '}
         <a href="tel:+12084035905" class="text-foreground hover:text-gold transition-colors duration-200">208-403-5905</a>
+        {' '}·{' '}
+        <a href="mailto:tyler@skyelinehomes.com" class="text-foreground hover:text-gold transition-colors duration-200">tyler@skyelinehomes.com</a>
       </p>
     </div>
   </section>

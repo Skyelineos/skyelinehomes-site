@@ -3,34 +3,112 @@
  * About — voice register per BRAND.md: "Personal, story-driven. Tyler's
  * remodel-to-build origin. The SkyelineOS philosophy." Ends with the
  * "Sincerely built." signoff.
+ *
+ * Copy written Dec 13, 2026 from BRAND.md "The Founder Story" and the
+ * Four Pillars. Facts (9 homes, Parade years, markets) are BRAND.md's
+ * May 2026 figures — Tyler to confirm before domain cutover.
  */
 import Layout from '../layouts/Layout.astro';
+
+const eyebrow = 'font-sans text-xs uppercase text-muted';
+const eyebrowStyle = 'letter-spacing: var(--tracking-eyebrow)';
 ---
 
 <Layout
   title="About"
-  description="Skyeline Homes was founded by Tyler Rhoton after five years remodeling other builders' work."
+  description="Skyeline Homes was founded by Tyler Rhoton after five years remodeling other builders' work — fixing the decisions homeowners regretted and learning what makes a home last."
 >
   <section class="bg-cream pt-32 md:pt-40 pb-24">
     <div class="mx-auto max-w-4xl px-6 md:px-12">
-      <p
-        class="font-sans text-xs uppercase text-muted"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        Studio
-      </p>
+      <p class={eyebrow} style={eyebrowStyle}>Studio</p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">About Skyeline</h1>
-      <p class="mt-10 text-muted max-w-2xl">
-        [TODO: copy] Founder story — the remodel-to-build origin, every trade
-        performed by hand, why SkyelineOS exists. Source material in
-        /BRAND.md "The Founder Story".
-      </p>
-      <p
-        class="font-sans text-xs uppercase text-muted mt-24"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        Sincerely built.
-      </p>
+
+      <div class="mt-12 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+        <p>
+          Skyeline Homes started in other people's houses. For five years,
+          Tyler Rhoton remodeled homes other builders had built — fixing the
+          decisions homeowners regretted, replacing the materials that didn't
+          last, redesigning the spaces that didn't work.
+        </p>
+        <p>
+          That is an unusual apprenticeship. Most custom builders started as
+          carpenters who took on bigger jobs. Tyler started as the person who
+          saw, up close and years later, exactly where a build goes wrong:
+          the waterproofing nobody checked, the selection made too late, the
+          budget that drifted because nobody was watching it in the open.
+        </p>
+        <p>
+          He has personally performed every trade that goes into a Skyeline
+          home — framing, drywall, electrical, plumbing rough-in, tile, finish
+          carpentry, cabinetry. When we tell a trade partner how a detail
+          needs to land, it comes from having done the work, not from having
+          read about it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-taupe py-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p class={eyebrow} style={eyebrowStyle}>Why we built our own platform</p>
+      <h2 class="font-display text-3xl md:text-5xl mt-6 leading-tight">
+        No client should be blindsided by their own build.
+      </h2>
+      <div class="mt-10 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+        <p>
+          The remodel years taught a second lesson. Homeowners weren't only
+          hurt by bad details — they were hurt by not knowing. Costs they
+          learned about after the fact. Selections that came due before anyone
+          told them. Schedules that slipped in silence.
+        </p>
+        <p>
+          So we built SkyelineOS, our own client platform. Every dollar, every
+          decision, every photo from the field is visible to you in real time —
+          the same numbers we see, at the same time we see them. We built it
+          because we believe you should see what we see.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-24">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p class={eyebrow} style={eyebrowStyle}>Where we build</p>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-3xl">
+        <div>
+          <h3 class="font-display text-2xl">Utah Valley</h3>
+          <p class="mt-4 text-foreground/85 leading-relaxed">
+            Primary residences for families putting down long-term roots —
+            Mapleton, Spanish Fork, Salem, Springville, and the surrounding
+            bench communities.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl">Heber &amp; Midway</h3>
+          <p class="mt-4 text-foreground/85 leading-relaxed">
+            Mountain homes on the Wasatch Back, for buyers who want the
+            landscape to do the talking and the house to hold up to it.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-2xl space-y-6 text-foreground/85 leading-relaxed">
+        <p>
+          Nine custom homes completed, three consecutive years in the Utah
+          Valley Parade of Homes, and a simple standard on every one of them:
+          every tier a step above basic builder grade. Timeless over trends —
+          materials, layouts, and details chosen to age well, not to
+          photograph well on closing day and date themselves in five years.
+        </p>
+        <p>
+          One principal runs every project. Project managers handle daily
+          logistics, but the accountability — every selection, every change
+          order, every week's progress — never leaves Tyler's desk. Clients
+          don't get handed off.
+        </p>
+      </div>
+
+      <p class={`${eyebrow} mt-24`} style={eyebrowStyle}>Sincerely built.</p>
     </div>
   </section>
 </Layout>

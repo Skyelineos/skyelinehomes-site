@@ -2,14 +2,19 @@
 /**
  * Project detail — /featured-work/[slug].
  *
- * Scope per the foundation prompt: render the project's name and brief
- * description only. The Featured Work disassembly interaction (the one
- * signature long-form motion moment per /BRAND.md) is built in a later
- * prompt and will live at src/components/featured-work/Disassembly.tsx.
+ * Voice register per BRAND.md: "Narrative, specific. Tell the build story.
+ * Numbers, decisions, materials."
+ *
+ * Renders hero, stats, the layer-by-layer build story (foundation →
+ * framing → finishes; the animated disassembly module per
+ * src/lib/motion-principles.md can replace this static sequence later),
+ * the markdown narrative, and a testimonial only when a real one exists
+ * in frontmatter — never a placeholder quote.
  */
 
 import Layout from '../../layouts/Layout.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -24,26 +29,132 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { name, location, yearCompleted, briefDescription } = project.data;
+const {
+  name,
+  location,
+  yearCompleted,
+  sqFt,
+  architecturalStyle,
+  briefDescription,
+  heroImage,
+  layers,
+  testimonial,
+} = project.data;
+const { Content } = await render(project);
+
+const eyebrow = 'font-sans text-xs uppercase text-muted';
+const eyebrowStyle = 'letter-spacing: var(--tracking-eyebrow)';
 ---
 
 <Layout title={name} description={briefDescription}>
-  <section class="bg-cream pt-32 md:pt-40 pb-24">
-    <div class="mx-auto max-w-4xl px-6 md:px-12">
-      <p
-        class="font-sans text-xs uppercase text-muted"
-        style="letter-spacing: var(--tracking-eyebrow)"
-      >
-        {location} · {yearCompleted}
-      </p>
+  <section class="bg-cream pt-32 md:pt-40 pb-16">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <p class={eyebrow} style={eyebrowStyle}>{location} · {yearCompleted}</p>
       <h1 class="font-display text-5xl md:text-7xl mt-6">{name}</h1>
       <p class="mt-10 text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl">
         {briefDescription}
       </p>
-      <p class="mt-12 text-sm text-muted">
-        [TODO: disassembly module renders here in a later prompt — see
-        src/lib/motion-principles.md for constraints]
+
+      <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8 border-y border-line py-8 max-w-3xl">
+        <div>
+          <dt class={eyebrow} style={eyebrowStyle}>Location</dt>
+          <dd class="mt-2 text-foreground/85">{location}</dd>
+        </div>
+        <div>
+          <dt class={eyebrow} style={eyebrowStyle}>Completed</dt>
+          <dd class="mt-2 text-foreground/85">{yearCompleted}</dd>
+        </div>
+        <div>
+          <dt class={eyebrow} style={eyebrowStyle}>Size</dt>
+          <dd class="mt-2 text-foreground/85">{sqFt.toLocaleString()} sq ft</dd>
+        </div>
+        <div>
+          <dt class={eyebrow} style={eyebrowStyle}>Style</dt>
+          <dd class="mt-2 text-foreground/85">{architecturalStyle}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-24">
+    <div class="mx-auto max-w-6xl px-6 md:px-12">
+      <div class="aspect-[16/9] overflow-hidden bg-line">
+        <ResponsiveImage
+          src={heroImage}
+          alt={`${name} — ${location}`}
+          sizes="(min-width: 1024px) 1152px, 100vw"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="mt-16 max-w-2xl space-y-6 text-foreground/85 leading-relaxed [&_p]:leading-relaxed">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  {layers.length > 0 && (
+    <section class="bg-taupe py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-12">
+        <p class={eyebrow} style={eyebrowStyle}>How it was built</p>
+        <h2 class="font-display text-3xl md:text-5xl mt-6">Layer by layer.</h2>
+        <ol class="mt-14 space-y-16">
+          {layers.map((layer, i) => (
+            <li class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
+              <div class={`aspect-[3/2] overflow-hidden bg-line ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+                <ResponsiveImage
+                  src={layer.image}
+                  alt={`${name} — ${layer.label}`}
+                  loading="lazy"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class={i % 2 === 1 ? 'md:order-1' : ''}>
+                <p class={eyebrow} style={eyebrowStyle}>
+                  {String(i + 1).padStart(2, '0')} · {layer.label}
+                </p>
+                <p class="mt-4 text-foreground/85 leading-relaxed max-w-md">
+                  {layer.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {testimonial && (
+    <section class="bg-cream py-24">
+      <div class="mx-auto max-w-3xl px-6 md:px-12 text-center">
+        <blockquote class="font-display text-2xl md:text-3xl leading-snug">
+          “{testimonial.quote}”
+        </blockquote>
+        <p class={`${eyebrow} mt-8`} style={eyebrowStyle}>
+          {testimonial.clientName} · {testimonial.location}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-charcoal py-24 text-on-dark">
+    <div class="mx-auto max-w-3xl px-6 md:px-12 text-center">
+      <h2 class="font-display text-3xl md:text-5xl leading-tight">
+        Building something? Let's talk.
+      </h2>
+      <p class="mt-8 text-on-dark/70 leading-relaxed max-w-xl mx-auto">
+        Custom homes take time. Starting the conversation early shapes
+        everything that follows.
       </p>
+      <div class="mt-10">
+        <a
+          href="/contact"
+          class="inline-block text-sm uppercase tracking-[0.15em] text-gold border-b border-gold pb-1 hover:text-on-dark transition-colors duration-200"
+        >
+          Begin a conversation →
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
